@@ -2,17 +2,28 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Foundation\Auth\User as authUser;
+use Illuminate\Notifications\Notifiable;
 
 
-#[Table(key: 'userID')]
-class user extends Model
+#[Table(name: 'user', key: 'userID')]
+class user extends authUser
 {
+    use Notifiable;
     public const CREATED_AT = 'createdAt';
     public const UPDATED_AT = 'updatedAt';
 
     protected $guarded = ['userID', 'role', 'createdAt', 'updatedAt'];
+    protected $hidden = ['password'];
+
+    protected function casts(): array
+    {
+        return [
+            'password' => 'hashed',
+        ];
+    }
 
     public function orders() {
         return $this->hasMany(order::class, 'userID', 'userID');
