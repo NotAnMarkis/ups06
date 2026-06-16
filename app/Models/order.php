@@ -12,4 +12,16 @@ class order extends Model
     public const UPDATED_AT = 'updatedAt';
 
     protected $guarded = ['orderID', 'userID', 'createdAt', 'updatedAt'];
+
+    public function ordersitem() {
+        return $this->hasMany(ordersitem::class, 'orderID', 'orderID');
+    }
+
+    public function payment() {
+        return $this->hasOne(payment::class, 'orderID', 'orderID');
+    }
+
+    public function user() {
+        return $this->belongsTo(User::class, 'userID', 'userID');
+    }
 }

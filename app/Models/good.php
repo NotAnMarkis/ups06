@@ -12,4 +12,24 @@ class good extends Model
     public const CREATED_AT = 'createdAt';
 
     protected $guarded = ['goodID', 'createdAt', 'updatedAt'];
+
+    public function manufacture() {
+        return $this->belongsTo(manufacture::class, 'manufactureID', 'manufactureID');
+    }
+
+    public function category() {
+        return $this->belongsTo(category::class, 'categoryID', 'categoryID');
+    }
+
+    public function goodAttributes() {
+        return $this->HasMany(goodAttributes::class, 'goodID', 'goodID');
+    }
+
+    public function ordersitem() {
+        return $this->hasMany(ordersitem::class, 'goodID', 'goodID');
+    }
+
+    public function bin() {
+        return $this->HasMany(cart::class, 'goodID', 'goodID');
+    }
 }

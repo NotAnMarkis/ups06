@@ -12,4 +12,8 @@ class manufacture extends Model
     public const CREATED_AT = 'createdAt';
 
     protected $guarded = ['manufactureID', 'createdAt', 'updatedAt'];
+
+    public function goods() {
+        return $this->hasMany(Good::class, 'manufactureID', 'manufactureID');
+    }
 }

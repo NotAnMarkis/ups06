@@ -13,4 +13,12 @@ class user extends Model
     public const UPDATED_AT = 'updatedAt';
 
     protected $guarded = ['userID', 'role', 'createdAt', 'updatedAt'];
+
+    public function orders() {
+        return $this->hasMany(Order::class, 'userID', 'userID');
+    }
+
+    public function bin() {
+        return $this->hasMany(Cart::class, 'userID', 'userID');
+    }
 }
