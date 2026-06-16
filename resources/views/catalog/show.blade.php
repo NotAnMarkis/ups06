@@ -47,7 +47,7 @@
                     <button class="px-6 py-3 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 font-semibold">
                         Добавить в корзину
                     </button>
-                    <a href=" route('catalog.index') " class="px-6 py-3 bg-gray-300 text-gray-800 rounded-md hover:bg-gray-400">
+                    <a href="{{route('catalog.index')}}" class="px-6 py-3 bg-gray-300 text-gray-800 rounded-md hover:bg-gray-400">
                         Вернуться в каталог
                     </a>
                 </div>

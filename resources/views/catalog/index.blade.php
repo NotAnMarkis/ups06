@@ -9,7 +9,7 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
 
             <!-- Форма фильтров -->
-            <form method="GET" action=" route('catalog.index') " class="mb-6 bg-white dark:bg-gray-800 p-4 rounded-lg shadow">
+            <form method="GET" action="{{route('catalog.index')}}" class="mb-6 bg-white dark:bg-gray-800 p-4 rounded-lg shadow">
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
 
                     <!-- Поиск -->
@@ -65,14 +65,14 @@
                             class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
                         Применить
                     </button>
-                    <a href=" route('catalog.index') "
+                    <a href="{{route('catalog.index')}}"
                        class="px-4 py-2 bg-gray-300 text-gray-800 rounded-md hover:bg-gray-400">
                         Сбросить
                     </a>
                 </div>
             </form>
 
-            -- Сетка товаров --
+            <!-- Сетка товаров -->
             @if($goods->count() > 0)
                 <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
                     @foreach($goods as $good)
@@ -90,7 +90,7 @@
                                 <p class="text-xl font-bold text-gray-900 dark:text-white mt-auto mb-4">
                                     number_format($good->price, 2, '.', ' ')  ₽
                                 </p>
-                                <a href=" route('catalog.show', $good->goodID) "
+                                <a href="{{route('catalog.show', $good->goodID)}}"
                                    class="block w-full text-center px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">
                                     Подробнее
                                 </a>
