@@ -8,11 +8,13 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 #[Table(name: 'goodsInOrder', key: null)]
 class ordersItem extends Model
 {
+    public $timestamps = false;
+
     public function orders() {
-        return $this->belongsTo(Order::class, 'orderID', 'orderID');
+        return $this->belongsTo(order::class, 'orderID', 'orderID');
     }
 
     public function goods() {
-        return $this->belongsTo(Good::class, 'goodsID', 'goodsID');
+        return $this->belongsTo(good::class, 'goodID', 'goodID');
     }
 }

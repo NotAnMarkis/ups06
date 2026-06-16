@@ -8,8 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 #[Table(name: 'categories', key: 'categoryID')]
 class category extends Model
 {
-    public const CREATED_AT = 'CreatedAt';
-    public const UPDATED_AT = 'UpdatedAt';
+    public const CREATED_AT = 'createdAt';
+    public const UPDATED_AT = 'updatedAt';
 
     protected $guarded = ['categoryID', 'createdAt', 'updatedAt'];
 
@@ -18,6 +18,6 @@ class category extends Model
     }
 
     public function attributesSets() {
-        return $this->HasMany(attributes::class, 'categoryID', 'categoryID');
+        return $this->HasMany(attributeSets::class, 'categoryID', 'categoryID');
     }
 }

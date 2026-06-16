@@ -8,8 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 #[Table(name: 'goodsAttributes', key: null)]
 class goodAttributes extends Model
 {
+    public $timestamps = false;
+
     public function goods() {
-        return $this->belongsTo(Good::class, 'goodID', 'goodID');
+        return $this->belongsTo(good::class, 'goodID', 'goodID');
     }
 
     public function attribute() {

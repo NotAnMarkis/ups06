@@ -22,6 +22,6 @@ class order extends Model
     }
 
     public function user() {
-        return $this->belongsTo(User::class, 'userID', 'userID');
+        return $this->belongsTo(user::class, 'userID', 'userID');
     }
 }

@@ -8,8 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 #[Table(name: 'attributesSets', key: null)]
 class attributeSets extends Model
 {
+    public $timestamps = false;
+
     public function category() {
-        return $this->belongsTo(Category::class, 'categoryID', 'categoryID');
+        return $this->belongsTo(category::class, 'categoryID', 'categoryID');
     }
 
     public function attributes() {

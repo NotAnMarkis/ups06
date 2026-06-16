@@ -15,10 +15,10 @@ class user extends Model
     protected $guarded = ['userID', 'role', 'createdAt', 'updatedAt'];
 
     public function orders() {
-        return $this->hasMany(Order::class, 'userID', 'userID');
+        return $this->hasMany(order::class, 'userID', 'userID');
     }
 
     public function bin() {
-        return $this->hasMany(Cart::class, 'userID', 'userID');
+        return $this->hasMany(cart::class, 'userID', 'userID');
     }
 }

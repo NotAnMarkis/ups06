@@ -5,10 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\Table;
 
-#[Table(key: null)]
+#[Table(name: 'payments',key: null)]
 class payment extends Model
 {
+    public $timestamps = false;
+
     public function orders() {
-        return $this->belongsTo(Order::class, 'orderID', 'orderID');
+        return $this->belongsTo(order::class, 'orderID', 'orderID');
     }
 }

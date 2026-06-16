@@ -2,16 +2,19 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 
 #[Table(name: 'bin', key: null)]
 class cart extends Model
 {
+    public $timestamps = false;
+
     public function good() {
         return $this->belongsTo(good::class, 'goodID', 'goodID');
     }
 
     public function user() {
-        return $this->belongsTo(User::class, 'userID', 'userID');
+        return $this->belongsTo(user::class, 'userID', 'userID');
     }
 }

@@ -14,6 +14,6 @@ class manufacture extends Model
     protected $guarded = ['manufactureID', 'createdAt', 'updatedAt'];
 
     public function goods() {
-        return $this->hasMany(Good::class, 'manufactureID', 'manufactureID');
+        return $this->hasMany(good::class, 'manufactureID', 'manufactureID');
     }
 }
