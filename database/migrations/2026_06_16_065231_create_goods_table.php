@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('good', function (Blueprint $table) {
+        Schema::create('goods', function (Blueprint $table) {
             $table->id('goodID');
             $table->string('name', 100);
             $table->foreignId('manufactureID')->nullable()->constrained('manufacture', 'manufactureID')->onDelete('set null')->onUpdate('cascade');

@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('category', function (Blueprint $table) {
+        Schema::create('categories', function (Blueprint $table) {
             $table->id('categoryID');
             $table->string('name', 50);
             $table->timestamp('createdAt')->default(DB::raw('CURRENT_TIMESTAMP'));

@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('order', function (Blueprint $table) {
+        Schema::create('orders', function (Blueprint $table) {
             $table->id('orderID');
             $table->foreignId('userID')->nullable()->constrained('user', 'userID')->onDelete('set null')->onUpdate('cascade');;
             $table->enum('status', ['Canceled', 'WaitPay', 'Prepair', 'ReadyForTake', 'ReadyForDelivery', 'InDelivery', 'Completed'])->default('WaitPay');
