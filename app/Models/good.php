@@ -12,6 +12,10 @@ class good extends Model
     public const CREATED_AT = 'createdAt';
 
     protected $guarded = ['goodID', 'createdAt', 'updatedAt'];
+    protected $casts = [
+        'price' => 'decimal:2',
+        'onSale' => 'boolean',
+    ];
 
     public function manufacture() {
         return $this->belongsTo(manufacture::class, 'manufactureID', 'manufactureID');
