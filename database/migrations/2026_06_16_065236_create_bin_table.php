@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('bin', function (Blueprint $table) {
-            $table->foreignId('goodID')->constrained('good', 'goodID')->onDelete('cascade')->onUpdate('cascade');
+            $table->foreignId('goodID')->constrained('goods', 'goodID')->onDelete('cascade')->onUpdate('cascade');
             $table->foreignId('userID')->constrained('user', 'userID')->onDelete('cascade')->onUpdate('cascade');
             $table->integer('amount');
         });

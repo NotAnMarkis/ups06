@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('attributesSets', function (Blueprint $table) {
             $table->foreignId('attributeID')->constrained('allAttributes', 'attributeId')->onDelete('cascade')->onUpdate('cascade');;
-            $table->foreignId('categoryID')->constrained('category', 'categoryID')->onDelete('cascade')->onUpdate('cascade');;
+            $table->foreignId('categoryID')->constrained('categories', 'categoryID')->onDelete('cascade')->onUpdate('cascade');;
         });
     }
 

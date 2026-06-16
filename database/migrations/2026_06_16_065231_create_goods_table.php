@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('goods', function (Blueprint $table) {
             $table->id('goodID');
             $table->string('name', 100);
-            $table->foreignId('manufactureID')->nullable()->constrained('manufacture', 'manufactureID')->onDelete('set null')->onUpdate('cascade');
-            $table->foreignId('categoryID')->nullable()->constrained('category', 'categoryID')->onDelete('set null')->onUpdate('cascade');
+            $table->foreignId('manufactureID')->nullable()->constrained('manufactures', 'manufactureID')->onDelete('set null')->onUpdate('cascade');
+            $table->foreignId('categoryID')->nullable()->constrained('categories', 'categoryID')->onDelete('set null')->onUpdate('cascade');
             $table->text('description');
             $table->decimal('price', 10, 2);
             $table->integer('quantity');

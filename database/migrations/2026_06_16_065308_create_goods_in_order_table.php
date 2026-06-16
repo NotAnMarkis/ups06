@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('goodsInOrder', function (Blueprint $table) {
-            $table->foreignId('orderID')->constrained('order', 'orderID')->onDelete('cascade')->onUpdate('cascade');
-            $table->foreignId('goodID')->constrained('good', 'goodID')->onDelete('cascade')->onUpdate('cascade');
+            $table->foreignId('orderID')->constrained('orders', 'orderID')->onDelete('cascade')->onUpdate('cascade');
+            $table->foreignId('goodID')->constrained('goods', 'goodID')->onDelete('cascade')->onUpdate('cascade');
             $table->integer('amount');
             $table->decimal('orderPrice', 10, 2);
         });
