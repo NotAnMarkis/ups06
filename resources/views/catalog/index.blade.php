@@ -27,8 +27,8 @@
                             <option value="">Все</option>
                             @foreach($categories as $cat)
                                 <option value="{{$cat->categoryID}}">
-                                    {{request('category') == $cat->categoryID ? 'selected' : '' >
-                                    $cat->name}}
+                                    {{request('category') == $cat->categoryID ? '>' : ''}}
+                                    {{$cat->name}}
                                 </option>
                             @endforeach
                         </select>
@@ -40,9 +40,9 @@
                         <select name="manufacture" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300">
                             <option value="">Все</option>
                             @foreach($manufactures as $man)
-                                <option value="{{$man->manufactureI}}">
-                                        {{request('manufacture') == $man->manufactureID ? 'selected' : '' >
-                                $man->name}}
+                                <option value="{{$man->manufactureID}}">
+                                        {{request('manufacture') == $man->manufactureID ? '>' : ''}}
+                                {{$man->name}}
                                 </option>
                             @endforeach
                         </select>
@@ -52,10 +52,10 @@
                     <div>
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Сортировка</label>
                         <select name="sort" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300">
-                            <option value="newest"> {{request('sort', 'newest') == 'newest' ? 'selected' : ''}} >Новинки</option>
-                            <option value="price_asc"> {{request('sort') == 'price_asc' ? 'selected' : ''}} >Цена: по возрастанию</option>
-                            <option value="price_desc"> {{request('sort') == 'price_desc' ? 'selected' : ''}} >Цена: по убыванию</option>
-                            <option value="name"> {{request('sort') == 'name' ? 'selected' : '' }} >По названию</option>
+                            <option value="newest"> {{request('sort', 'newest') == 'newest' ? '>' : ''}} Новинки</option>
+                            <option value="price_asc"> {{request('sort') == 'price_asc' ? '>' : ''}} Цена: по возрастанию</option>
+                            <option value="price_desc"> {{request('sort') == 'price_desc' ? '>' : ''}} Цена: по убыванию</option>
+                            <option value="name"> {{request('sort') == 'name' ? '>' : '' }} По названию</option>
                         </select>
                     </div>
                 </div>

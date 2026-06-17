@@ -20,6 +20,9 @@ return new class extends Migration
             $table->decimal('price', 10, 2);
             $table->integer('quantity');
             $table->enum('onSale', ['true', 'false'])->default('false');
+            $table->string('mainImage', 100);
+            $table->string('secImage', 100)->nullable();
+            $table->string('thirdImage', 100)->nullable();
             $table->timestamp('createdAt')->default(DB::raw('CURRENT_TIMESTAMP'));
             $table->timestamp('updatedAt')->default(DB::raw('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'));
         });

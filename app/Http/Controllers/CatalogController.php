@@ -14,7 +14,7 @@ class CatalogController extends Controller
         $query = good::where('onSale', true)->where('quantity', '>', 0);
 
         if ($request->filled('category')) {
-            $query->where('category', $request->category);
+            $query->where('categoryID', $request->category);
         }
 
         if ($request->filled('manufacture')) {
@@ -45,6 +45,8 @@ class CatalogController extends Controller
 
         $categories = category::orderBy('name')->get();
         $manufactures = manufacture::orderBy('name')->get();
+
+        return view('catalog.index', compact('goods', 'categories', 'manufactures'));
     }
 
     public function show($id) {
