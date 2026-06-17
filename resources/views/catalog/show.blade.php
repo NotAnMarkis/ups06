@@ -11,22 +11,23 @@
                 <div class="mb-4">
                     <h1 class="text-3xl font-bold text-gray-900 dark:text-white"> $good->name </h1>
                     <p class="text-gray-600 dark:text-gray-400 mt-1">
-                        $good->category->name ?? 'Без категории'  |  $good->manufacture->name ?? 'Производитель не указан'
+                        {{$good->category->name ?? 'Без категории' | $good->manufacture->name ?? 'Производитель не
+                        указан'}}
                     </p>
                 </div>
 
                 <div class="mb-6">
                     <p class="text-3xl font-bold text-indigo-600 dark:text-indigo-400">
-                        number_format($good->price, 2, '.', ' ')  ₽
+                        {{number_format($good->price, 2, '.', ' ')}}  ₽
                     </p>
                     <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                        В наличии:  $good->quantity  шт.
+                        В наличии: {{$good->quantity}}  шт.
                     </p>
                 </div>
 
                 <div class="mb-6">
                     <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Описание</h3>
-                    <p class="text-gray-700 dark:text-gray-300 whitespace-pre-line"> $good->description </p>
+                    <p class="text-gray-700 dark:text-gray-300 whitespace-pre-line"> {{$good->description}} </p>
                 </div>
 
                 @if($good->goodAttributes->count() > 0)
@@ -36,7 +37,7 @@
                             @foreach($good->goodAttributes as $attr)
                                 <tr class="border-b dark:border-gray-700">
                                     <td class="py-2 text-gray-600 dark:text-gray-400"> $attr->attribute->name ?? 'Атрибут' </td>
-                                    <td class="py-2 text-gray-900 dark:text-white font-medium"> $attr->value </td>
+                                    <td class="py-2 text-gray-900 dark:text-white font-medium"> {{$attr->value}} </td>
                                 </tr>
                             @endforeach
                         </table>

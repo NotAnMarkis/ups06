@@ -34,7 +34,7 @@ class CatalogController extends Controller
                 $query->orderBy('price', 'desc');
                 break;
             case 'newest':
-                $query->orderBy('created_at', 'desc');
+                $query->orderBy('createdAt', 'desc');
                 break;
             case 'name':
                 $query->orderBy('name', 'asc');
