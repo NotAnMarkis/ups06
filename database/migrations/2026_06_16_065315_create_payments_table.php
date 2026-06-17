@@ -11,9 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('payment', function (Blueprint $table) {
+        Schema::create('payments', function (Blueprint $table) {
+            $table->id();
             $table->foreignId('orderID')->nullable()->constrained('orders', 'orderID')->onDelete('set null')->onUpdate('cascade');;
             $table->string('ykassaPaymentID', 255);
+            $table->enum('status', ['pending', 'processing', 'completed'])->default('pending');
+            $table->decimal('amount', 20, 2);
         });
     }
 

@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'yookassa' => [
+        'key' => env('SHOP_ID'),
+        'secret' => env('SECRET_SHOP_KEY'),
+    ]
+
 ];

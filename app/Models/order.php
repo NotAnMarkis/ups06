@@ -10,6 +10,7 @@ class order extends Model
 {
     public const CREATED_AT = 'createdAt';
     public const UPDATED_AT = 'updatedAt';
+    public mixed $total;
 
     protected $guarded = ['orderID', 'userID', 'createdAt', 'updatedAt'];
 
