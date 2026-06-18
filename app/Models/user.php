@@ -31,4 +31,8 @@ class user extends authUser
     public function bin() {
         return $this->hasMany(cart::class, 'userID', 'userID');
     }
+
+    public function getFullNameAttribute(): string {
+        return trim("{$this->surname} {$this->name} {$this->patronymic}");
+    }
 }

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
             $table->foreignId('orderID')->nullable()->constrained('orders', 'orderID')->onDelete('set null')->onUpdate('cascade');;
-            $table->string('ykassaPaymentID', 255);
+            $table->string('yookassaPaymentID', 255);
             $table->enum('status', ['pending', 'processing', 'completed'])->default('pending');
             $table->decimal('amount', 20, 2);
         });
@@ -25,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('payment');
+        Schema::dropIfExists('payments');
     }
 };

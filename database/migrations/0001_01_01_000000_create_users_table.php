@@ -18,9 +18,12 @@ return new class extends Migration
             $table->string('patronymic', 55)->nullable();
             $table->string('email', 100)->nullable();
             $table->string('phone', 12)->nullable();
+            $table->string('address', 150)->nullable();
             $table->enum('role', ['user', 'admin'])->default('user');
             $table->string('login', 50);
             $table->string('password', 255);
+            $table->timestamp('emailVerifiedAt')->nullable();
+            $table->rememberToken();
             $table->timestamp('createdAt')->default(DB::raw('CURRENT_TIMESTAMP'));
             $table->timestamp('updatedAt')->default(DB::raw('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'));
         });

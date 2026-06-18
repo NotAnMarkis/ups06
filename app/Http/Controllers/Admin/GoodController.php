@@ -26,7 +26,7 @@ class GoodController extends Controller
     public function store(StoreGoodRequest $request) {
         $data = $request->validated();
         $data['mainImage'] = $request->file('mainImage')->store('goods', 'public');
-        $data['secondImage'] = $request->file('secondImage')->store('goods', 'public');
+        $data['secImage'] = $request->file('secondImage')->store('goods', 'public');
         $data['thirdImage'] = $request->file('thirdImage')->store('goods', 'public');
         good::create($data);
         return redirect()->route('admin.goods.index')->with('ok', 'Товар создан');

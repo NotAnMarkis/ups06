@@ -14,7 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->preventRequestForgery(except: [
-            'webhook/yookassa',
+            'webhooks/yookassa',
         ]);
 
         $middleware->alias([

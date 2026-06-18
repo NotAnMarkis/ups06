@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Services;
+
 use App\Models\order;
 use YooKassa\Client;
 
@@ -12,49 +13,48 @@ class YooKassaService
         $this->client = new Client();
         $this->client->setAuth(
             config('services.yookassa.shop_id'),
-            config('services.yookassa.secret_key')
+            config('services.yookassa.secret_key'),
         );
     }
 
-    public function createPayment(Order $order): array {
+    public function createPayment(order $order): array {
         $items = [];
         foreach ($order->items as $item) {
             $items[] = [
                 'description' => mb_substr($item->good->name, 0, 128),
-                'quantity' => $item->amount,
-                'amount' => [
+                'quantity'    => $item->amount,
+                'amount'      => [
+                    'value'    => number_format($item->price, 2, '.', ''),
                     'currency' => 'RUB',
-                    'value' => number_format($item->price, 2, '.', ''),
                 ],
-                'vat_code' => 1,
+                'vat_code'        => 1, // 1 = без НДС (УСН). Для ОСН поставь 4 (НДС 20%)
                 'payment_subject' => 'commodity',
-                'payment_mode' => 'full_payment',
+                'payment_mode'    => 'full_payment',
             ];
         }
 
         $payment = $this->client->createPayment([
             'amount' => [
-                'value' => number_format($order->total, 2, '.', ''),
+                'value'    => number_format($order->total, 2, '.', ''),
                 'currency' => 'RUB',
             ],
             'confirmation' => [
-                'type' => 'redirect',
+                'type'       => 'redirect',
                 'return_url' => route('orders.show', $order->orderID),
             ],
-            'capture' => true,
-            'description' => 'Заказ '. $order->orderID,
-            'metadata' => ['orderID' => $order->orderID],
-            'receipt' => [
-                'customer' => [
-                    'email' => $order->user->email,
-                ],
+            'capture'     => true,
+            'description' => 'Заказ #'.$order->orderID,
+            'metadata'    => ['orderID' => $order->orderID],
+            'receipt'     => [
+                'customer' => ['email' => $order->user->email ?? 'no-reply@example.com'],
+                'items'    => $items,
             ],
         ], uniqid('', true));
 
         return [
-            'id' => $payment->getId(),
+            'id'     => $payment->getId(),
             'status' => $payment->getStatus(),
-            'url' => $payment->getConfirmation()->getConfirmationUrl(),
+            'url'    => $payment->getConfirmation()->getConfirmationUrl(),
         ];
     }
 

@@ -18,7 +18,7 @@ class CatalogController extends Controller
         }
 
         if ($request->filled('manufacture')) {
-            $query->where('manufacture', $request->manufacture);
+            $query->where('manufactureID', $request->manufacture);
         }
 
         if ($request->filled('search')) {

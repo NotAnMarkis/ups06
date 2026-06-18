@@ -8,12 +8,13 @@ use App\Models\order;
 use App\Models\ordersItem;
 use App\Models\payment;
 use App\Services\YooKassaService;
+use Illuminate\Support\Facades\DB;
 
 class CheckoutController extends Controller
 {
     public function index() {
         $items = cart::with('good')->where('userID', auth()->id())->get();
-        abort_if($items->isEmpty(), 400, 'Тут ничего нету');
+        abort_if($items->isEmpty(), 400, 'Корзина пуста');
         $total = $items->sum(fn($i) => $i->amount * $i->good->price);
         return view('checkout.index', compact('items', 'total'));
     }
@@ -21,9 +22,9 @@ class CheckoutController extends Controller
     public function store(CheckoutRequest $request, YooKassaService $yk) {
         $userID = auth()->id();
         $items = cart::with('good')->where('userID', $userID)->get();
-        abort_if($items->isEmpty(), 400, 'Тут ничег нету');
+        abort_if($items->isEmpty(), 400, 'Корзина пуста');
 
-        $order = DB::transaction(function() use ($items, $userID, $request) {
+        $order = DB::transaction(function () use ($items, $userID, $request) {
             $order = order::create([
                 'userID' => $userID,
                 'status' => 'WaitPay',
@@ -32,20 +33,19 @@ class CheckoutController extends Controller
 
             foreach ($items as $ci) {
                 if ($ci->good->quantity < $ci->amount) {
-                    abort(409, "Товара нема: {$ci->good->name}");
+                    abort(409, "Недостаточно товара: {$ci->good->name}");
                 }
-                ordersitem::create([
+                ordersItem::create([
                     'orderID' => $order->orderID,
-                    'goodID' => $ci->goodID,
-                    'amount' => $ci->amount,
-                    'price' => $ci->good->price,
+                    'goodID'  => $ci->goodID,
+                    'amount'  => $ci->amount,
+                    'price'   => $ci->good->price,
                 ]);
-
                 $ci->good->decrement('quantity', $ci->amount);
             }
 
             cart::where('userID', $userID)->delete();
-            return $order->load('items.good', 'user');
+            return $order->fresh()->load('items.good', 'user');
         });
 
         $info = $yk->createPayment($order);

@@ -15,7 +15,7 @@ return new class extends Migration
             $table->foreignId('orderID')->constrained('orders', 'orderID')->onDelete('cascade')->onUpdate('cascade');
             $table->foreignId('goodID')->constrained('goods', 'goodID')->onDelete('cascade')->onUpdate('cascade');
             $table->integer('amount');
-            $table->decimal('orderPrice', 10, 2);
+            $table->decimal('price', 10, 2);
         });
     }
 

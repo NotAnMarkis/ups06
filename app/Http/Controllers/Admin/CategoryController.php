@@ -10,21 +10,21 @@ class CategoryController extends Controller
 {
     public function index() {
         $categories = Category::all();
-        return view('admin.category.index', compact('categories'));
+        return view('admin.categories.index', compact('categories'));
     }
 
     public function store(StoreCategoryRequest $request) {
         category::create($request->validated());
-        return redirect('admin.category.index');
+        return redirect('admin.categories.index');
     }
 
     public function edit(StoreCategoryRequest $request, category $category) {
         $category->update($request->validated());
-        return redirect('admin.category.index');
+        return redirect('admin.categories.index');
     }
 
     public function destroy(category $category) {
         $category->delete();
-        return redirect('admin.category.index');
+        return redirect('admin.categories.index');
     }
 }

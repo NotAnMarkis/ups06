@@ -19,7 +19,7 @@ return new class extends Migration
             $table->text('description');
             $table->decimal('price', 10, 2);
             $table->integer('quantity');
-            $table->enum('onSale', ['true', 'false'])->default('false');
+            $table->boolean('onSale')->default(false);
             $table->string('mainImage', 100);
             $table->string('secImage', 100)->nullable();
             $table->string('thirdImage', 100)->nullable();

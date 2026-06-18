@@ -19,7 +19,7 @@ class order extends Model
 
     protected $guarded = ['createdAt', 'updatedAt'];
 
-    public function ordersitem() {
+    public function items() {
         return $this->hasMany(ordersitem::class, 'orderID', 'orderID');
     }
 
@@ -29,5 +29,9 @@ class order extends Model
 
     public function user() {
         return $this->belongsTo(user::class, 'userID', 'userID');
+    }
+
+    public function getTotalAttribute(): float {
+        return (float) $this->items->sum(fn($i) => $i->amount * $i->price);
     }
 }
