@@ -4,7 +4,7 @@ namespace App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreGoodRequest extends FormRequest
+class UpdateGoodRequest extends FormRequest
 {
     public function authorize(): bool {
         return $this->user()?->isAdmin() ?? false;

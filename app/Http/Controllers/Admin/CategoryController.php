@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\StoreCategoryRequest;
+use App\Models\category;
+
+class CategoryController extends Controller
+{
+    public function index() {
+        $categories = Category::all();
+        return view('admin.category.index', compact('categories'));
+    }
+
+    public function store(StoreCategoryRequest $request) {
+        category::create($request->validated());
+        return redirect('admin.category.index');
+    }
+
+    public function edit(StoreCategoryRequest $request, category $category) {
+        $category->update($request->validated());
+        return redirect('admin.category.index');
+    }
+
+    public function destroy(category $category) {
+        $category->delete();
+        return redirect('admin.category.index');
+    }
+}
