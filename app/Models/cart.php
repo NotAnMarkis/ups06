@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 class cart extends Model
 {
     public $timestamps = false;
+    protected $fillable = ['goodID', 'userID', 'amount'];
 
     public function good() {
         return $this->belongsTo(good::class, 'goodID', 'goodID');

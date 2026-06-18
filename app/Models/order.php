@@ -8,11 +8,16 @@ use Illuminate\Database\Eloquent\Model;
 #[Table(key: 'orderID')]
 class order extends Model
 {
+    protected $fillable = [
+        'userID',
+        'status',
+        'takeVariant',
+    ];
     public const CREATED_AT = 'createdAt';
     public const UPDATED_AT = 'updatedAt';
     public mixed $total;
 
-    protected $guarded = ['orderID', 'userID', 'createdAt', 'updatedAt'];
+    protected $guarded = ['createdAt', 'updatedAt'];
 
     public function ordersitem() {
         return $this->hasMany(ordersitem::class, 'orderID', 'orderID');

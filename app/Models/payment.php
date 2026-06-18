@@ -9,8 +9,9 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 class payment extends Model
 {
     public $timestamps = false;
+    protected $fillable = ['orderID', 'yookassaPaymentID', 'status', 'amount'];
 
-    public function orders() {
+    public function order() {
         return $this->belongsTo(order::class, 'orderID', 'orderID');
     }
 }

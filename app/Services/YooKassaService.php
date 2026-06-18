@@ -6,52 +6,59 @@ use YooKassa\Client;
 
 class YooKassaService
 {
-    public function createPayment(order $order): string
-    {
-        $client = new Client();
-        $client->setAuth(
-            config('services.yookassa.key'),
-            config('services.yookassa.secret')
-        );
+    private Client $client;
 
+    public function __construct() {
+        $this->client = new Client();
+        $this->client->setAuth(
+            config('services.yookassa.shop_id'),
+            config('services.yookassa.secret_key')
+        );
+    }
+
+    public function createPayment(Order $order): array {
         $items = [];
-        $totalPrice = 0;
-        foreach ($order->ordersitem as $item) {
+        foreach ($order->items as $item) {
             $items[] = [
-                'description' => $item->description,
-                'quantity' => $item->quantity,
+                'description' => mb_substr($item->good->name, 0, 128),
+                'quantity' => $item->amount,
                 'amount' => [
-                    'value' => number_format($item->price * $item->quantity, 2, '.', ''),
                     'currency' => 'RUB',
+                    'value' => number_format($item->price, 2, '.', ''),
                 ],
                 'vat_code' => 1,
                 'payment_subject' => 'commodity',
                 'payment_mode' => 'full_payment',
             ];
-
-            $totalPrice += $item->price * $item->quantity;
         }
 
-        $payment = $client->createPayment([
+        $payment = $this->client->createPayment([
             'amount' => [
+                'value' => number_format($order->total, 2, '.', ''),
                 'currency' => 'RUB',
-                'value' => number_format($totalPrice, 2, '.', ''),
             ],
-
-            'confirmations' => [
+            'confirmation' => [
                 'type' => 'redirect',
                 'return_url' => route('orders.show', $order->orderID),
             ],
-
             'capture' => true,
-            'description' => 'Заказ ' . $order->orderID,
+            'description' => 'Заказ '. $order->orderID,
             'metadata' => ['orderID' => $order->orderID],
             'receipt' => [
-                'customer' => ['email' => $order->user->email],
-                'items' => $items,
+                'customer' => [
+                    'email' => $order->user->email,
+                ],
             ],
         ], uniqid('', true));
 
-        return $payment->getConfirmation()->getConfirmationUrl();
+        return [
+            'id' => $payment->getId(),
+            'status' => $payment->getStatus(),
+            'url' => $payment->getConfirmation()->getConfirmationUrl(),
+        ];
+    }
+
+    public function getPaymentInfo(string $paymentId) {
+        return $this->client->getPaymentInfo($paymentId);
     }
 }

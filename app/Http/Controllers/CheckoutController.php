@@ -1,0 +1,62 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\CheckoutRequest;
+use App\Models\cart;
+use App\Models\order;
+use App\Models\ordersItem;
+use App\Models\payment;
+use App\Services\YooKassaService;
+
+class CheckoutController extends Controller
+{
+    public function index() {
+        $items = cart::with('good')->where('userID', auth()->id())->get();
+        abort_if($items->isEmpty(), 400, 'Тут ничего нету');
+        $total = $items->sum(fn($i) => $i->amount * $i->good->price);
+        return view('checkout.index', compact('items', 'total'));
+    }
+
+    public function store(CheckoutRequest $request, YooKassaService $yk) {
+        $userID = auth()->id();
+        $items = cart::with('good')->where('userID', $userID)->get();
+        abort_if($items->isEmpty(), 400, 'Тут ничег нету');
+
+        $order = DB::transaction(function() use ($items, $userID, $request) {
+            $order = order::create([
+                'userID' => $userID,
+                'status' => 'WaitPay',
+                'takeVariant' => $request->takeVariant,
+            ]);
+
+            foreach ($items as $ci) {
+                if ($ci->good->quantity < $ci->amount) {
+                    abort(409, "Товара нема: {$ci->good->name}");
+                }
+                ordersitem::create([
+                    'orderID' => $order->orderID,
+                    'goodID' => $ci->goodID,
+                    'amount' => $ci->amount,
+                    'price' => $ci->good->price,
+                ]);
+
+                $ci->good->decrement('quantity', $ci->amount);
+            }
+
+            cart::where('userID', $userID)->delete();
+            return $order->load('items.good', 'user');
+        });
+
+        $info = $yk->createPayment($order);
+
+        payment::create([
+            'orderID' => $order->orderID,
+            'yookassaPaymentID' => $info['id'],
+            'status' => $info['status'],
+            'amount' => $order->total,
+        ]);
+
+        return redirect()->away($info['url']);
+    }
+}
