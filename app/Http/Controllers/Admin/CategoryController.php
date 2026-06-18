@@ -9,7 +9,7 @@ use App\Models\category;
 class CategoryController extends Controller
 {
     public function index() {
-        $categories = Category::all();
+        $categories = category::orderBy('name')->paginate(30);
         return view('admin.categories.index', compact('categories'));
     }
 

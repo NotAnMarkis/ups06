@@ -16,7 +16,7 @@
                         <td class="p-3">{{$c->name}}</td>
                         <td class="p-3 text-right space-x-2">
                             <a href="{{route('admin.manufactures.edit', $c)}}" class="text-indigo-600">Редактировать</a>
-                            <form method="POST" action="{{route('admin.manufactures.destroy', $c}}" class="inline" onsubmit="return confirm('Удалить?')">
+                            <form method="POST" action="{{route('admin.manufactures.destroy', $c)}}" class="inline" onsubmit="return confirm('Удалить?')">
                                 @csrf @method('DELETE')
                                 <button class="text-red-600">Удалить</button>
                             </form>

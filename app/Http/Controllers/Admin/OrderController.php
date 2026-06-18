@@ -10,12 +10,12 @@ class OrderController extends Controller
 {
     public function index() {
         $orders = order::with('user', 'items', 'payment')->orderByDesc('createdAt')->paginate(30);
-        return view('admin.order.index', compact('orders'));
+        return view('admin.orders.index', compact('orders'));
     }
 
     public function show(order $order) {
         $order->load('items.good', 'payment', 'user');
-        return view('admin.order.show', compact('order'));
+        return view('admin.orders.show', compact('order'));
     }
 
     public function update(Request $request, order $order) {
