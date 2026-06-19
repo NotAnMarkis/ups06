@@ -1,72 +1,73 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{$good->name}}
-        </h2>
-    </x-slot>
+    <div class="container-x">
+        <nav class="text-sm text-ink-500 mb-4">
+            <a href="{{route('catalog.index')}}" class="hover:text-brand">Каталог</a>
+            <span class="mx-1">/</span>
+            <span>{{$good->category->name ?? ''}}</span>
+            <span class="mx-1">/</span>
+            <span class="text-ink-900">{{$good->name}}</span>
+        </nav>
 
-    <div class="py-12">
-        <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-6">
-                <div class="mb-4">
-                    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">{{$good->name}}</h1>
-                    <p class="text-gray-600 dark:text-gray-400 mt-1">
-                        {{optional($good->manufacture)->name}} · {{optional($good->category)->name}}
-                    </p>
-                </div>
-
-                @if($good->mainImage)
-                    <img src="{{asset('storage/'.$good->mainImage)}}" alt="" class="rounded-lg mb-6 max-h-96 object-contain bg-gray-100">
-                @endif
-
-                <div class="mb-6">
-                    <p class="text-3xl font-bold text-indigo-600 dark:text-indigo-400">
-                        {{number_format($good->price, 2, '.', ' ')}} ₽
-                    </p>
-                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                        В наличии: {{$good->quantity}} шт.
-                    </p>
-                </div>
-
-                <div class="mb-6">
-                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Описание</h3>
-                    <p class="text-gray-700 dark:text-gray-300 whitespace-pre-line">{{$good->description}}</p>
-                </div>
-
-                @if($good->goodAttributes && $good->goodAttributes->count() > 0)
-                    <div class="mb-6">
-                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Характеристики</h3>
-                        <table class="w-full text-sm">
-                            @foreach($good->goodAttributes as $attr)
-                                <tr class="border-b dark:border-gray-700">
-                                    <td class="py-2 text-gray-600 dark:text-gray-400">{{optional($attr->attribute)->name
-                                        ?? 'Атрибут'}}</td>
-                                    <td class="py-2 text-gray-900 dark:text-white font-medium">{{$attr->value}}</td>
-                                </tr>
-                            @endforeach
-                        </table>
+        <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-12 md:col-span-6">
+                <div class="card overflow-hidden">
+                    <div class="aspect-square bg-ink-50 flex items-center justify-center">
+                        @if($good->mainImage)
+                            <img src="{{asset('storage/'.$good->mainImage)}}" alt="{{$good->name}}"
+                                 class="w-full h-full object-contain">
+                        @endif
                     </div>
-                @endif
+                </div>
+                <div class="grid grid-cols-3 gap-2 mt-3">
+                    @foreach([$good->mainImage, $good->secImage, $good->thirdImage] as $img)
+                        @if($img)
+                            <div class="card aspect-square bg-ink-50 flex items-center justify-center">
+                                <img src="{{asset('storage/'.$img)}}" class="w-full h-full object-contain">
+                            </div>
+                        @endif
+                    @endforeach
+                </div>
+            </div>
 
-                <div class="flex gap-4">
+            <div class="col-span-12 md:col-span-6">
+                <div class="text-sm text-ink-500 mb-2">{{$good->manufacture->name ?? ''}}</div>
+                <h1 class="text-3xl font-extrabold mb-4">{{$good->name}}</h1>
+
+                <div class="card p-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="price text-4xl">{{number_format($good->price, 0, '.', ' ')}} ₽</div>
+                        @if($good->onSale)
+                            <span class="badge-sale">Акция</span>
+                        @endif
+                    </div>
+
+                    <div class="text-sm mb-4">
+                        @if($good->quantity > 0)
+                            <span class="badge-ok">В наличии: {{$good->quantity}} шт.</span>
+                        @else
+                            <span class="badge-bad">Нет в наличии</span>
+                        @endif
+                    </div>
+
                     @auth
-                        <form method="POST" action="{{route('cart.store')}}">
-                            @csrf
-                            <input type="hidden" name="goodID" value="{{$good->goodID}}">
-                            <input type="number" name="amount" value="1" min="1" max="{{$good->quantity}}"
-                                   class="w-20 rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900">
-                            <button class="px-6 py-3 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 font-semibold">
-                                В корзину
-                            </button>
-                        </form>
+                        @if(auth()->user()->role !== 'admin')
+                            <form method="POST" action="{{route('cart.add', $good->goodID)}}" class="flex gap-2">
+                                @csrf
+                                <input type="number" name="amount" value="1" min="1" max=" $good->quantity "
+                                       class="field-input w-24">
+                                <button class="btn-brand flex-1" @disabled($good->quantity < 1)>
+                                    В корзину
+                                </button>
+                            </form>
+                        @endif
                     @else
-                        <a href="{{route('login')}}" class="px-6 py-3 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">
-                            Войдите, чтобы купить
-                        </a>
+                        <a href="{{route('login')}}" class="btn-brand w-full">Войти, чтобы купить</a>
                     @endauth
-                    <a href="{{route('catalog.index')}}" class="px-6 py-3 bg-gray-300 text-gray-800 rounded-md hover:bg-gray-400">
-                        Назад в каталог
-                    </a>
+                </div>
+
+                <div class="mt-6">
+                    <h2 class="text-xl font-bold mb-2">Описание</h2>
+                    <p class="text-ink-700 leading-relaxed whitespace-pre-line">{{$good->description}}</p>
                 </div>
             </div>
         </div>

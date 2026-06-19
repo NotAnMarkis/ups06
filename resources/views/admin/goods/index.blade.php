@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-admin-layout title="Категории">
     <x-slot name="header"><h2 class="font-semibold text-xl">Товары</h2></x-slot>
     <div class="py-12 max-w-6xl mx-auto px-4">
         @if(session('ok'))<div class="mb-4 p-3 bg-green-100 text-green-800 rounded">{{session('ok')}}</div>@endif
@@ -32,4 +32,4 @@
         </div>
         <div class="mt-4">{{$goods->links()}}</div>
     </div>
-</x-app-layout>
+</x-admin-layout>

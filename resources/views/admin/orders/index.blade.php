@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-admin-layout title="Категории">
     <x-slot name="header"><h2 class="font-semibold text-xl">Заказы</h2></x-slot>
     <div class="py-12 max-w-6xl mx-auto px-4">
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
@@ -22,4 +22,4 @@
         </div>
         <div class="mt-4">{{$orders->links()}}</div>
     </div>
-</x-app-layout>
+</x-admin-layout>

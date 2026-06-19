@@ -1,118 +1,76 @@
-<nav x-data="{ open: false }" class="bg-white dark:bg-gray-800 border-b border-gray-100 dark:border-gray-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between h-16">
-            <div class="flex">
-                <div class="shrink-0 flex items-center">
-                    <a href="{{route('catalog.index')}}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-gray-800 dark:text-gray-200" />
-                    </a>
-                </div>
+<nav class="bg-white border-b border-ink-100 sticky top-0 z-40">
+    <div class="container-x">
+        <div class="flex items-center h-16 gap-6">
+            <!-- Лого -->
+            <a href="{{route('catalog.index')}}" class="flex items-center gap-2">
+                <div class="w-9 h-9 rounded-xl2 bg-brand flex items-center justify-center text-white font-extrabold">U</div>
+                <span class="font-extrabold text-lg tracking-tight">UPS<span class="text-brand">06</span></span>
+            </a>
 
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    @if(!auth())
-                        <x-nav-link :href="route('catalog.index')" :active="request()->routeIs('catalog.*')">
-                            Каталог
-                        </x-nav-link>
-                    @else
+            <!-- Поиск (только для гостей и пользователей) -->
+            @if(!auth()->check() || auth()->user()->role !== 'admin')
+                <form action="{{route('catalog.index')}}" method="GET" class="flex-1 max-w-2xl">
+                    <div class="relative">
+                        <input type="text" name="q" value=" request('q') "
+                               placeholder="Поиск по каталогу..."
+                               class="field-input pl-10 pr-4 py-2">
+                        <svg class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-ink-500"
+                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+                        </svg>
+                    </div>
+                </form>
+            @endif
 
-                        @auth
-                            @if(auth()->user()->role !== 'admin')
-                                <x-nav-link :href="route('cart.index')" :active="request()->routeIs('cart.*')">
-                                    Корзина
-                                </x-nav-link>
-                                <x-nav-link :href="route('orders.index')" :active="request()->routeIs('orders.*')">
-                                    Мои заказы
-                                </x-nav-link>
-                            @endif
-                            @if(auth()->user()->role === 'admin')
-                                <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.*')">
-                                    Админка
-                                </x-nav-link>
-                            @endif
-                        @endif
-                    @endauth
-                </div>
-            </div>
-
-            <div class="hidden sm:flex sm:items-center sm:ms-6">
+            <div class="ml-auto flex items-center gap-2">
                 @auth
-                    <x-dropdown align="right" width="48">
-                        <x-slot name="trigger">
-                            <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none transition ease-in-out duration-150">
-                                <div>{{auth()->user()->name}} {{auth()->user()->surname}}</div>
-                                <div class="ms-1">
-                                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                                    </svg>
-                                </div>
-                            </button>
-                        </x-slot>
+                    @if(auth()->user()->role === 'admin')
+                        <a href="{{route('admin.dashboard')}}" class="btn-ghost">
+                            Админ-панель
+                        </a>
+                    @else
+                        <a href=" route('cart.index') " class="btn-ghost relative">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9m-9-9v9m4-9v9"/>
+                            </svg>
+                            Корзина
+                            @php($cartCount = auth()->user()->cart()->sum('amount'))
+                            @if($cartCount > 0)
+                                <span class="absolute -top-1 -right-1 bg-brand text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                                    {{$cartCount}}
+                                </span>
+                            @endif
+                        </a>
+                        <a href="{{route('orders.index')}}" class="btn-ghost">Заказы</a>
+                    @endif
 
-                        <x-slot name="content">
-                            <x-dropdown-link :href="route('profile.edit')">Профиль</x-dropdown-link>
+                    <div x-data="{open:false}" class="relative">
+                        <button @click="open=!open" class="btn-ghost">
+                            auth()->user()->name
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div x-show="open" @click.outside="open=false"
+                             class="absolute right-0 mt-2 w-48 card py-1 z-50">
+                            @if(auth()->user()->role !== 'admin')
+                                <a href="{{route('profile.edit')}}" class="block px-4 py-2 hover:bg-ink-50">Профиль</a>
+                            @endif
                             <form method="POST" action="{{route('logout')}}">
                                 @csrf
-                                <x-dropdown-link :href="route('logout')"
-                                                 onclick="event.preventDefault(); this.closest('form').submit();">
+                                <button class="w-full text-left px-4 py-2 hover:bg-ink-50 text-red-600">
                                     Выйти
-                                </x-dropdown-link>
+                                </button>
                             </form>
-                        </x-slot>
-                    </x-dropdown>
+                        </div>
+                    </div>
+                @else
+                    <a href="{{route('login')}}" class="btn-ghost">Войти</a>
+                    <a href="{{route('register')}}" class="btn-brand">Регистрация</a>
                 @endauth
-
-                @guest
-                    <a href="{{route('login')}}" class="text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 mr-4">Войти</a>
-                    <a href="{{route('register')}}" class="text-sm px-3 py-1 rounded bg-indigo-600 text-white hover:bg-indigo-700">Регистрация</a>
-                @endguest
-            </div>
-
-            <div class="-me-2 flex items-center sm:hidden">
-                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 dark:text-gray-500">
-                    <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                        <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                        <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
             </div>
         </div>
-    </div>
-
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
-        <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('catalog.index')" :active="request()->routeIs('catalog.*')">Каталог</x-responsive-nav-link>
-            @auth
-                <x-responsive-nav-link :href="route('cart.index')">Корзина</x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('orders.index')">Мои заказы</x-responsive-nav-link>
-                @if(auth()->user()->role === 'admin')
-                    <x-responsive-nav-link :href="route('admin.dashboard')">Админка</x-responsive-nav-link>
-                @endif
-            @endauth
-        </div>
-
-        @auth
-            <div class="pt-4 pb-1 border-t border-gray-200 dark:border-gray-600">
-                <div class="px-4">
-                    <div class="font-medium text-base text-gray-800 dark:text-gray-200">{{auth()->user()->name}}
-                        {{auth()->user()->surname}}</div>
-                    <div class="font-medium text-sm text-gray-500">{{auth()->user()->email}}</div>
-                </div>
-                <div class="mt-3 space-y-1">
-                    <x-responsive-nav-link :href="route('profile.edit')">Профиль</x-responsive-nav-link>
-                    <form method="POST" action="{{route('logout')}}">
-                        @csrf
-                        <x-responsive-nav-link :href="route('logout')"
-                                               onclick="event.preventDefault(); this.closest('form').submit();">Выйти</x-responsive-nav-link>
-                    </form>
-                </div>
-            </div>
-        @endauth
-
-        @guest
-            <div class="pt-4 pb-1 border-t border-gray-200 dark:border-gray-600 px-4 space-y-2">
-                <a href="{{route('login')}}" class="block text-gray-700 dark:text-gray-300">Войти</a>
-                <a href="{{route('register')}}" class="block text-indigo-600">Регистрация</a>
-            </div>
-        @endguest
     </div>
 </nav>

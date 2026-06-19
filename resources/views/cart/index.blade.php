@@ -3,7 +3,7 @@
         <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200">Корзина</h2>
     </x-slot>
 
-    <div class="py-12 max-w-5xl mx-auto sm:px-6 lg:px-8">
+    <container-x class="py-12 max-w-5xl mx-auto sm:px-6 lg:px-8">
         @if(session('ok'))
             <div class="mb-4 p-3 bg-green-100 text-green-800 rounded">{{session('ok')}}</div>
         @endif
@@ -13,7 +13,7 @@
                 Корзина пуста. <a href="{{route('catalog.index')}}" class="text-indigo-600">В каталог</a>
             </div>
         @else
-            <div class="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
+            <card class="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
                 <table class="w-full">
                     <thead class="bg-gray-50 dark:bg-gray-700 text-left text-sm">
                     <tr>
@@ -54,7 +54,7 @@
                     <div class="text-lg font-bold">Итого: {{number_format($total, 2, '.', ' ')}} ₽</div>
                     <a href="{{route('checkout.index')}}" class="px-6 py-2 bg-indigo-600 text-white rounded">Оформить заказ</a>
                 </div>
-            </div>
+            </card>
         @endif
-    </div>
+    </container-x>
 </x-app-layout>
