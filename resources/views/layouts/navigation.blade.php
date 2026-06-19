@@ -9,21 +9,26 @@
                 </div>
 
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('catalog.index')" :active="request()->routeIs('catalog.*')">
-                        Каталог
-                    </x-nav-link>
+                    @if(!auth())
+                        <x-nav-link :href="route('catalog.index')" :active="request()->routeIs('catalog.*')">
+                            Каталог
+                        </x-nav-link>
+                    @else
 
-                    @auth
-                        <x-nav-link :href="route('cart.index')" :active="request()->routeIs('cart.*')">
-                            Корзина
-                        </x-nav-link>
-                        <x-nav-link :href="route('orders.index')" :active="request()->routeIs('orders.*')">
-                            Мои заказы
-                        </x-nav-link>
-                        @if(auth()->user()->role === 'admin')
-                            <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.*')">
-                                Админка
-                            </x-nav-link>
+                        @auth
+                            @if(auth()->user()->role !== 'admin')
+                                <x-nav-link :href="route('cart.index')" :active="request()->routeIs('cart.*')">
+                                    Корзина
+                                </x-nav-link>
+                                <x-nav-link :href="route('orders.index')" :active="request()->routeIs('orders.*')">
+                                    Мои заказы
+                                </x-nav-link>
+                            @endif
+                            @if(auth()->user()->role === 'admin')
+                                <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.*')">
+                                    Админка
+                                </x-nav-link>
+                            @endif
                         @endif
                     @endauth
                 </div>

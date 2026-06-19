@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\IsAdmin;
+use App\Http\Middleware\RedirectAdminToPanel;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -19,6 +20,11 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'admin' => IsAdmin::class,
+            'redirect.admin' => RedirectAdminToPanel::class,
+        ]);
+
+        $middleware->web(append: [
+            RedirectAdminToPanel::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -16,8 +16,7 @@ Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog.index
 Route::get('/catalog/{id}', [CatalogController::class, 'show'])->name('catalog.show');
 
 Route::get('/dashboard', function () {
-    if (auth()->user()->role === 'admin') return redirect()->route('admin.dashboard');
-    return redirect()->route('orders.index');
+    return auth()->user()->role === 'admin' ? redirect()->route('admin.dashboard') : view('dashboard');
 })->middleware(['auth'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
