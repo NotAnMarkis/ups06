@@ -18,39 +18,57 @@ class GoodController extends Controller
 
     public function create() {
         return view('admin.goods.create', [
-            'categories' => category::orderBy('name')->get(),
+            'categories'   => category::orderBy('name')->get(),
             'manufactures' => manufacture::orderBy('name')->get(),
         ]);
     }
 
     public function store(StoreGoodRequest $request) {
         $data = $request->validated();
+        unset($data['mainImage'], $data['secImage'], $data['thirdImage']);
+
         $data['mainImage'] = $request->file('mainImage')->store('goods', 'public');
-        $data['secImage'] = $request->file('secondImage')->store('goods', 'public');
-        $data['thirdImage'] = $request->file('thirdImage')->store('goods', 'public');
+        if ($request->hasFile('secImage')) {
+            $data['secImage'] = $request->file('secImage')->store('goods', 'public');
+        }
+        if ($request->hasFile('thirdImage')) {
+            $data['thirdImage'] = $request->file('thirdImage')->store('goods', 'public');
+        }
+        $data['onSale'] = (bool) ($data['onSale'] ?? false);
+
         good::create($data);
         return redirect()->route('admin.goods.index')->with('ok', 'Товар создан');
     }
 
     public function edit(good $good) {
         return view('admin.goods.edit', [
-            'good' => $good,
-            'categories' => category::orderBy('name')->get(),
+            'good'         => $good,
+            'categories'   => category::orderBy('name')->get(),
             'manufactures' => manufacture::orderBy('name')->get(),
         ]);
     }
 
     public function update(UpdateGoodRequest $request, good $good) {
         $data = $request->validated();
-        if ($request->hasFile('mainImage')) $data['mainImage'] = $request->file('mainImage')->store('goods', 'public');
-        if ($request->hasFile('secondImage')) $data['secondImage'] = $request->file('secondImage')->store('goods', 'public');
-        if ($request->hasFile('thirdImage')) $data['thirdImage'] = $request->file('thirdImage')->store('goods', 'public');
+        unset($data['mainImage'], $data['secImage'], $data['thirdImage']);
+
+        if ($request->hasFile('mainImage')) {
+            $data['mainImage'] = $request->file('mainImage')->store('goods', 'public');
+        }
+        if ($request->hasFile('secImage')) {
+            $data['secImage'] = $request->file('secImage')->store('goods', 'public');
+        }
+        if ($request->hasFile('thirdImage')) {
+            $data['thirdImage'] = $request->file('thirdImage')->store('goods', 'public');
+        }
+        $data['onSale'] = (bool) ($data['onSale'] ?? false);
+
         $good->update($data);
         return redirect()->route('admin.goods.index')->with('ok', 'Сохранено');
     }
 
     public function destroy(good $good) {
         $good->delete();
-        return back()->with('ok','Удалено');
+        return back()->with('ok', 'Удалено');
     }
 }
