@@ -3,7 +3,7 @@
 
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <form method="POST" action="346" class="space-y-4">
+    <form method="POST" action="<?php echo e(route('login')); ?>" class="space-y-4">
         @csrf
         <div>
             <x-input-label for="login" value="Логин" />
@@ -22,7 +22,7 @@
         <x-primary-button class="w-full">Войти</x-primary-button>
         <div class="text-center text-sm text-ink-500">
             Нет аккаунта?
-            <a href="{{route('register')}}" class="text-brand font-semibold">Зарегистрироваться</a>
+            <a href="<?php echo e(route('register')); ?>" class="text-brand font-semibold">Зарегистрироваться</a>
         </div>
     </form>
 </x-guest-layout>

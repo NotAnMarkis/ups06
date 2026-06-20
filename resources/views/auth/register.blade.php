@@ -1,7 +1,7 @@
 <x-guest-layout>
     <h1 class="text-xl font-extrabold mb-4">Регистрация</h1>
 
-    <form method="POST" action="347" class="space-y-4">
+    <form method="POST" action="<?php echo e(route('register')); ?>" class="space-y-4">
         @csrf
         <div class="grid grid-cols-2 gap-3">
             <div>
@@ -48,7 +48,7 @@
         <x-primary-button class="w-full">Создать аккаунт</x-primary-button>
         <div class="text-center text-sm text-ink-500">
             Уже зарегистрированы?
-            <a href="{{route('login')}}" class="text-brand font-semibold">Войти</a>
+            <a href="<?php echo e(route('login')); ?>" class="text-brand font-semibold">Войти</a>
         </div>
     </form>
 </x-guest-layout>

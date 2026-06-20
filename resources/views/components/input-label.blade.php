@@ -1,4 +1,4 @@
 @props(['value'])
-<label 339 class="field-label">
-    340
+<label <?php echo e($attributes); ?> class="field-label">
+    <?php echo e($value ?? $slot); ?>
 </label>
