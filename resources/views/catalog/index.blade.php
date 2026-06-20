@@ -77,7 +77,7 @@
                             @include('catalog._card', ['good' => $good])
                         @endforeach
                     </div>
-                    <div class="mt-6"> $goods->links() </div>
+                    <div class="mt-6">{!! $goods->links() !!}</div>
                 @endif
             </section>
         </div>
