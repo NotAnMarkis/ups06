@@ -8,11 +8,22 @@ use App\Http\Requests\Admin\UpdateGoodRequest;
 use App\Models\category;
 use App\Models\good;
 use App\Models\manufacture;
+use Illuminate\Http\Request;
 
 class GoodController extends Controller
 {
-    public function index() {
-        $goods = good::with('category','manufacture')->orderByDesc('createdAt')->paginate(20);
+    public function index(Request $request) {
+        $query = good::with('category', 'manufacture');
+
+        if ($request->filled('q')) {
+            $term = '%' . $request->q . '%';
+            $query->where(function ($qb) use ($term) {
+                $qb->where('name', 'like', $term)
+                   ->orWhere('description', 'like', $term);
+            });
+        }
+
+        $goods = $query->orderByDesc('createdAt')->paginate(20)->withQueryString();
         return view('admin.goods.index', compact('goods'));
     }
 

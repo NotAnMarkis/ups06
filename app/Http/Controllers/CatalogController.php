@@ -4,14 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\category;
 use App\Models\good;
-use App\Models\goodAttributes;
 use App\Models\manufacture;
 use Illuminate\Http\Request;
 
 class CatalogController extends Controller
 {
     public function index(Request $request) {
-        $query = good::where('onSale', true)->where('quantity', '>', 0);
+        $query = good::query();
 
         if ($request->filled('category')) {
             $query->where('categoryID', $request->category);
@@ -22,10 +21,26 @@ class CatalogController extends Controller
         }
 
         if ($request->filled('search')) {
-            $query->where('name', 'like', '%' . $request->search . '%');
+            $term = '%' . $request->search . '%';
+            $query->where(function ($q) use ($term) {
+                $q->where('name', 'like', $term)
+                  ->orWhere('description', 'like', $term);
+            });
         }
 
-        $sort = $request->input("sort", 'newest');
+        if ($request->filled('price_from')) {
+            $query->where('price', '>=', (float) $request->price_from);
+        }
+
+        if ($request->filled('price_to')) {
+            $query->where('price', '<=', (float) $request->price_to);
+        }
+
+        if ($request->boolean('on_sale')) {
+            $query->where('onSale', true);
+        }
+
+        $sort = $request->input('sort', 'newest');
         switch ($sort) {
             case 'price_asc':
                 $query->orderBy('price', 'asc');
@@ -33,15 +48,17 @@ class CatalogController extends Controller
             case 'price_desc':
                 $query->orderBy('price', 'desc');
                 break;
-            case 'newest':
-                $query->orderBy('createdAt', 'desc');
-                break;
             case 'name':
                 $query->orderBy('name', 'asc');
                 break;
+            case 'newest':
+            case 'new':
+            default:
+                $query->orderBy('createdAt', 'desc');
+                break;
         }
 
-        $goods = $query->with(['category', 'manufacture'])->paginate(16);
+        $goods = $query->with(['category', 'manufacture'])->paginate(16)->withQueryString();
 
         $categories = category::orderBy('name')->get();
         $manufactures = manufacture::orderBy('name')->get();
@@ -51,11 +68,6 @@ class CatalogController extends Controller
 
     public function show($id) {
         $good = good::with(['category', 'manufacture', 'goodAttributes.attribute'])->findOrFail($id);
-
-        if (!$good->onSale || $good->quantity <= 0) {
-            abort(404);
-        }
-
         return view('catalog.show', compact('good'));
     }
 }
