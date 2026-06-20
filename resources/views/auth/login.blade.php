@@ -1,39 +1,28 @@
 <x-guest-layout>
-    <!-- Session Status -->
+    <h1 class="text-xl font-extrabold mb-4">Вход</h1>
+
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <form method="POST" action="{{ route('login') }}">
+    <form method="POST" action="346" class="space-y-4">
         @csrf
-
-        <!-- ЛОООООГИИИИИИИН -->
         <div>
-            <x-input-label for="login" :value="__('Логин')" />
-            <x-text-input id="login" class="block mt-1 w-full" type="text" name="login" :value="old('login')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('login')" class="mt-2" />
+            <x-input-label for="login" value="Логин" />
+            <x-text-input id="login" name="login" type="text" required autofocus :value="old('login')" />
+            <x-input-error :messages="$errors->get('login')" class="mt-1 text-sm text-red-600" />
         </div>
-
-        <!-- Пароль -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Пароль')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        <div>
+            <x-input-label for="password" value="Пароль" />
+            <x-text-input id="password" name="password" type="password" required />
+            <x-input-error :messages="$errors->get('password')" class="mt-1 text-sm text-red-600" />
         </div>
-
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('password.request') }}">
-                    {{ __('Забыли пароль?') }}
-                </a>
-            @endif
-
-            <x-primary-button class="ms-3">
-                {{ __('Войти') }}
-            </x-primary-button>
+        <label class="flex items-center gap-2 text-sm">
+            <input type="checkbox" name="remember" class="rounded text-brand focus:ring-brand">
+            Запомнить меня
+        </label>
+        <x-primary-button class="w-full">Войти</x-primary-button>
+        <div class="text-center text-sm text-ink-500">
+            Нет аккаунта?
+            <a href="{{route('register')}}" class="text-brand font-semibold">Зарегистрироваться</a>
         </div>
     </form>
 </x-guest-layout>

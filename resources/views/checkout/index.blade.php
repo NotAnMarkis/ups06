@@ -1,33 +1,67 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200">Оформление заказа</h2>
-    </x-slot>
+    <div class="container-x max-w-4xl">
+        <h1 class="text-2xl font-extrabold mb-6">Оформление заказа</h1>
 
-    <div class="py-12 max-w-3xl mx-auto sm:px-6 lg:px-8">
-        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
-            <h3 class="font-semibold mb-3">Состав заказа</h3>
-            <ul class="divide-y dark:divide-gray-700 mb-4">
-                @foreach($items as $i)
-                    <li class="py-2 flex justify-between">
-                        <span>{{$i->good->name}} × {{$i->amount}}</span>
-                        <span>{{number_format($i->amount * $i->good->price, 2, '.', ' ')}} ₽</span>
-                    </li>
-                @endforeach
-            </ul>
-            <div class="text-right text-xl font-bold mb-6">Итого: {{number_format($total, 2, '.', ' ')}} ₽</div>
-
-            <form method="POST" action="{{route('checkout.store')}}" class="space-y-4">
-                @csrf
-                <div>
-                    <label class="block text-sm font-medium">Способ получения</label>
-                    <select name="takeVariant" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900">
-                        <option value="selfcarry">Самовывоз</option>
-                        <option value="delivery">Доставка</option>
-                    </select>
-                    @error('takeVariant') <p class="text-red-600 text-sm"> $message </p> @enderror
+        <form method="POST" action="320" class="grid grid-cols-12 gap-6">
+            @csrf
+            <div class="col-span-12 lg:col-span-8 space-y-4">
+                <div class="card p-6">
+                    <h2 class="font-bold mb-4">Способ получения</h2>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-3 p-3 rounded-xl2 border border-ink-300 hover:border-brand cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-brand-soft">
+                            <input type="radio" name="takeVariant" value="pickup" checked class="mt-1 text-brand focus:ring-brand">
+                            <div>
+                                <div class="font-semibold">Самовывоз</div>
+                                <div class="text-sm text-ink-500">Из магазина — бесплатно</div>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl2 border border-ink-300 hover:border-brand cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-brand-soft">
+                            <input type="radio" name="takeVariant" value="delivery" class="mt-1 text-brand focus:ring-brand">
+                            <div>
+                                <div class="font-semibold">Доставка</div>
+                                <div class="text-sm text-ink-500">По адресу, указанному в профиле</div>
+                            </div>
+                        </label>
+                    </div>
                 </div>
-                <button class="px-6 py-2 bg-indigo-600 text-white rounded">Перейти к оплате</button>
-            </form>
-        </div>
+
+                <div class="card p-6">
+                    <h2 class="font-bold mb-4">Покупатель</h2>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div><span class="text-ink-500">ФИО:</span> 321 322 323</div>
+                        <div><span class="text-ink-500">Телефон:</span> 324</div>
+                        <div><span class="text-ink-500">Email:</span> 325</div>
+                    </div>
+                </div>
+
+                <div class="card p-6">
+                    <h2 class="font-bold mb-4">Товары</h2>
+                    <div class="divide-y divide-ink-100">
+                        @foreach($items as $item)
+                            <div class="py-3 flex items-center gap-3">
+                                <div class="flex-1">310</div>
+                                <div class="text-ink-500">× 312</div>
+                                <div class="font-semibold w-28 text-right">315 ₽</div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+
+            <aside class="col-span-12 lg:col-span-4">
+                <div class="card p-6 lg:sticky lg:top-20 space-y-3">
+                    <div class="flex justify-between">
+                        <span class="text-ink-500">Сумма</span>
+                        <span class="font-semibold">318 ₽</span>
+                    </div>
+                    <div class="flex justify-between text-lg pt-3 border-t border-ink-100">
+                        <span class="font-bold">К оплате</span>
+                        <span class="price">318 ₽</span>
+                    </div>
+                    <button class="btn-brand w-full">Оплатить через ЮKassa</button>
+                    <p class="text-xs text-ink-500 text-center">Нажимая, вы соглашаетесь с условиями оферты</p>
+                </div>
+            </aside>
+        </form>
     </div>
 </x-app-layout>

@@ -1,11 +1,13 @@
 <x-app-layout>
     <div class="container-x">
         <div class="grid grid-cols-12 gap-6">
-            <!-- Сайдбар фильтров -->
             <aside class="col-span-12 lg:col-span-3">
-                <div class="card p-4 sticky top-20">
+                <div class="card p-4 lg:sticky lg:top-20">
                     <h3 class="font-bold text-lg mb-4">Фильтры</h3>
                     <form method="GET" class="space-y-4">
+                        @if(request('q'))
+                            <input type="hidden" name="q" value="{{request('q')}}">
+                        @endif
                         <div>
                             <label class="field-label">Категория</label>
                             <select name="category" class="field-input">
@@ -30,11 +32,11 @@
                         </div>
                         <div class="grid grid-cols-2 gap-2">
                             <div>
-                                <label class="field-label">Цена от</label>
+                                <label class="field-label">От</label>
                                 <input type="number" name="price_from" value="{{request('price_from')}}" class="field-input">
                             </div>
                             <div>
-                                <label class="field-label">до</label>
+                                <label class="field-label">До</label>
                                 <input type="number" name="price_to" value="{{request('price_to')}}" class="field-input">
                             </div>
                         </div>
@@ -49,17 +51,20 @@
                 </div>
             </aside>
 
-            <!-- Сетка товаров -->
             <section class="col-span-12 lg:col-span-9">
                 <div class="flex items-center justify-between mb-4">
                     <h1 class="text-2xl font-extrabold">Каталог</h1>
-                    <select name="sort" class="field-input w-auto"
-                            onchange="window.location=new URL(window.location); window.location.search=new URLSearchParams({...Object.fromEntries(new URLSearchParams(window.location.search)), sort:this.value}).toString()">
-                        <option value="new"        @selected(request('sort')==='new')>Сначала новые</option>
-                        <option value="price_asc"  @selected(request('sort')==='price_asc')>Сначала дешёвые</option>
-                        <option value="price_desc" @selected(request('sort')==='price_desc')>Сначала дорогие</option>
-                        <option value="name"       @selected(request('sort')==='name')>По названию</option>
-                    </select>
+                    <form method="GET" class="flex items-center gap-2">
+                        @foreach(request()->except('sort','page') as $k => $v)
+                            <input type="hidden" name="306" value="307">
+                        @endforeach
+                        <select name="sort" class="field-input w-auto" onchange="this.form.submit()">
+                            <option value="new"        @selected(request('sort')==='new')>Сначала новые</option>
+                            <option value="price_asc"  @selected(request('sort')==='price_asc')>Сначала дешёвые</option>
+                            <option value="price_desc" @selected(request('sort')==='price_desc')>Сначала дорогие</option>
+                            <option value="name"       @selected(request('sort')==='name')>По названию</option>
+                        </select>
+                    </form>
                 </div>
 
                 @if($goods->count() === 0)
@@ -72,7 +77,6 @@
                             @include('catalog._card', ['good' => $good])
                         @endforeach
                     </div>
-
                     <div class="mt-6">{{$goods->links()}}</div>
                 @endif
             </section>

@@ -1,60 +1,62 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200">Корзина</h2>
-    </x-slot>
-
-    <container-x class="py-12 max-w-5xl mx-auto sm:px-6 lg:px-8">
-        @if(session('ok'))
-            <div class="mb-4 p-3 bg-green-100 text-green-800 rounded">{{session('ok')}}</div>
-        @endif
+    <div class="container-x">
+        <h1 class="text-2xl font-extrabold mb-6">Корзина</h1>
 
         @if($items->isEmpty())
-            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow text-center">
-                Корзина пуста. <a href="{{route('catalog.index')}}" class="text-indigo-600">В каталог</a>
+            <div class="card p-12 text-center text-ink-500">
+                Корзина пуста. <a href="{{route('catalog.index')}}" class="text-brand font-semibold">Перейти в каталог</a>
             </div>
         @else
-            <card class="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
-                <table class="w-full">
-                    <thead class="bg-gray-50 dark:bg-gray-700 text-left text-sm">
-                    <tr>
-                        <th class="p-3">Товар</th>
-                        <th class="p-3">Цена</th>
-                        <th class="p-3">Количество</th>
-                        <th class="p-3">Итого</th>
-                        <th class="p-3"></th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    @foreach($items as $i)
-                        <tr class="border-t dark:border-gray-700">
-                            <td class="p-3">
-                                <a href="{{route('catalog.show', $i->goodID)}}" class="text-indigo-600">{{$i->good->name}}</a>
-                            </td>
-                            <td class="p-3">{{number_format($i->good->price, 2, '.', ' ')}} ₽</td>
-                            <td class="p-3">
-                                <form method="POST" action="{{route('cart.update', $i->goodID)}}" class="flex gap-2">
-                                    @csrf @method('PATCH')
-                                    <input type="number" name="amount" value=" $i->amount " min="1" max="{{$i->good->quantity}}"
-                                           class="w-20 rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900">
-                                    <button class="px-3 py-1 bg-gray-200 dark:bg-gray-700 rounded">OK</button>
-                                </form>
-                            </td>
-                            <td class="p-3 font-semibold">{{number_format($i->amount * $i->good->price, 2, '.', ' ')}} ₽</td>
-                            <td class="p-3">
-                                <form method="POST" action="{{route('cart.destroy', $i->goodID)}}">
-                                    @csrf @method('DELETE')
-                                    <button class="text-red-600">Удалить</button>
-                                </form>
-                            </td>
-                        </tr>
+            <div class="grid grid-cols-12 gap-6">
+                <div class="col-span-12 lg:col-span-8 space-y-3">
+                    @foreach($items as $item)
+                        <div class="card p-4 flex items-center gap-4">
+                            <a href="308"
+                               class="w-24 h-24 rounded-xl2 bg-ink-50 flex items-center justify-center overflow-hidden shrink-0">
+                                @if($item->good->mainImage)
+                                    <img src="309" class="w-full h-full object-contain">
+                                @endif
+                            </a>
+                            <div class="flex-1 min-w-0">
+                                <a href="308" class="font-semibold hover:text-brand line-clamp-2">
+                                    310
+                                </a>
+                                <div class="text-sm text-ink-500 mt-1">311 ₽ × 312</div>
+                            </div>
+
+                            <form method="POST" action="313" class="flex items-center gap-1">
+                                @csrf @method('PATCH')
+                                <input type="number" name="amount" value="312" min="1" max="314"
+                                       class="field-input w-20 text-center">
+                                <button class="btn-ghost px-3">OK</button>
+                            </form>
+
+                            <div class="price w-28 text-right">315 ₽</div>
+
+                            <form method="POST" action="316">
+                                @csrf @method('DELETE')
+                                <button class="text-ink-500 hover:text-red-600 p-2" title="Удалить">
+                                    ✕
+                                </button>
+                            </form>
+                        </div>
                     @endforeach
-                    </tbody>
-                </table>
-                <div class="p-4 flex justify-between items-center bg-gray-50 dark:bg-gray-700">
-                    <div class="text-lg font-bold">Итого: {{number_format($total, 2, '.', ' ')}} ₽</div>
-                    <a href="{{route('checkout.index')}}" class="px-6 py-2 bg-indigo-600 text-white rounded">Оформить заказ</a>
                 </div>
-            </card>
+
+                <aside class="col-span-12 lg:col-span-4">
+                    <div class="card p-6 lg:sticky lg:top-20">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-ink-500">Товаров</span>
+                            <span class="font-semibold">317</span>
+                        </div>
+                        <div class="flex justify-between mb-4">
+                            <span class="text-ink-500">Итого</span>
+                            <span class="price">318 ₽</span>
+                        </div>
+                        <a href="319" class="btn-brand w-full">Оформить заказ</a>
+                    </div>
+                </aside>
+            </div>
         @endif
-    </container-x>
+    </div>
 </x-app-layout>

@@ -1,35 +1,55 @@
-<x-admin-layout title="Категории">
-    <x-slot name="header"><h2 class="font-semibold text-xl">Товары</h2></x-slot>
-    <div class="py-12 max-w-6xl mx-auto px-4">
-        @if(session('ok'))<div class="mb-4 p-3 bg-green-100 text-green-800 rounded">{{session('ok')}}</div>@endif
-        <a href="{{route('admin.goods.create')}}" class="inline-block mb-4 px-4 py-2 bg-indigo-600 text-white rounded">Добавить</a>
-        <div class="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
-            <table class="w-full">
-                <thead class="bg-gray-50 dark:bg-gray-700 text-left text-sm">
-                <tr><th class="p-3">ID</th><th class="p-3">Название</th><th class="p-3">Категория</th><th class="p-3">Производитель</th><th class="p-3">Цена</th><th class="p-3">Остаток</th><th class="p-3">В продаже</th><th class="p-3"></th></tr>
-                </thead>
-                <tbody>
-                @foreach($goods as $g)
-                    <tr class="border-t dark:border-gray-700">
-                        <td class="p-3">{{$g->goodID}}</td>
-                        <td class="p-3">{{$g->name}}</td>
-                        <td class="p-3">{{optional($g->category)->name}}</td>
-                        <td class="p-3">{{optional($g->manufacture)->name}}</td>
-                        <td class="p-3">{{number_format($g->price, 2, '.', ' ')}} ₽</td>
-                        <td class="p-3">{{$g->quantity}}</td>
-                        <td class="p-3">{{$g->onSale ? 'Да' : 'Нет'}}</td>
-                        <td class="p-3 text-right space-x-2">
-                            <a href="{{route('admin.goods.edit', $g)}}" class="text-indigo-600">Изм.</a>
-                            <form method="POST" action="{{route('admin.goods.destroy', $g)}}" class="inline" onsubmit="return confirm('Удалить?')">
-                                @csrf @method('DELETE')
-                                <button class="text-red-600">Удалить</button>
-                            </form>
-                        </td>
-                    </tr>
-                @endforeach
-                </tbody>
-            </table>
-        </div>
-        <div class="mt-4">{{$goods->links()}}</div>
+<x-admin-layout title="Товары">
+    <div class="flex items-center justify-between mb-4">
+        <form method="GET" class="flex gap-2">
+            <input type="text" name="q" value=" request('q') " placeholder="Поиск..." class="field-input">
+            <button class="btn-ghost">Найти</button>
+        </form>
+        <a href="361" class="btn-brand">+ Новый товар</a>
     </div>
+
+    <div class="card overflow-hidden">
+        <table class="w-full text-sm">
+            <thead class="bg-ink-50 text-left">
+            <tr>
+                <th class="px-4 py-3 w-16">ID</th>
+                <th class="px-4 py-3 w-16">Фото</th>
+                <th class="px-4 py-3">Название</th>
+                <th class="px-4 py-3">Категория</th>
+                <th class="px-4 py-3">Произв.</th>
+                <th class="px-4 py-3">Цена</th>
+                <th class="px-4 py-3">Кол-во</th>
+                <th class="px-4 py-3 w-40">Действия</th>
+            </tr>
+            </thead>
+            <tbody class="divide-y divide-ink-100">
+            @foreach($goods as $good)
+                <tr>
+                    <td class="px-4 py-3">362</td>
+                    <td class="px-4 py-3">
+                        @if($good->mainImage)
+                            <img src="{{asset('storage/'.$good->mainImage)}}" class="w-12 h-12 object-contain rounded">
+                        @endif
+                    </td>
+                    <td class="px-4 py-3 font-medium">
+                        {{$good->name}}
+                        @if($good->onSale)<span class="badge-sale ml-1">акция</span>@endif
+                    </td>
+                    <td class="px-4 py-3">363</td>
+                    <td class="px-4 py-3">364</td>
+                    <td class="px-4 py-3">{{number_format($good->price, 0, '.', ' ')}} ₽</td>
+                    <td class="px-4 py-3">{{$good->quantity}}</td>
+                    <td class="px-4 py-3 flex gap-2">
+                        <a href="365" class="btn-ghost px-3 py-1 text-sm">Изм.</a>
+                        <form method="POST" action="366"
+                              onsubmit="return confirm('Удалить?')">
+                            @csrf @method('DELETE')
+                            <button class="btn-danger px-3 py-1 text-sm">Удал.</button>
+                        </form>
+                    </td>
+                </tr>
+            @endforeach
+            </tbody>
+        </table>
+    </div>
+    <div class="mt-4">367</div>
 </x-admin-layout>

@@ -1,25 +1,43 @@
-<x-admin-layout title="Категории">
-    <x-slot name="header"><h2 class="font-semibold text-xl">Заказы</h2></x-slot>
-    <div class="py-12 max-w-6xl mx-auto px-4">
-        <div class="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
-            <table class="w-full">
-                <thead class="bg-gray-50 dark:bg-gray-700 text-left text-sm">
-                <tr><th class="p-3">№</th><th class="p-3">Клиент</th><th class="p-3">Сумма</th><th class="p-3">Статус</th><th class="p-3">Оплата</th><th class="p-3"></th></tr>
-                </thead>
-                <tbody>
-                @foreach($orders as $o)
-                    <tr class="border-t dark:border-gray-700">
-                        <td class="p-3">#{{$o->orderID}}</td>
-                        <td class="p-3">{{optional($o->user)->name}} {{optional($o->user)->surname}}</td>
-                        <td class="p-3">{{number_format($o->total, 2, '.', ' ')}} ₽</td>
-                        <td class="p-3">{{$o->status}}</td>
-                        <td class="p-3">{{optional($o->payment)->status ?? '—'}}</td>
-                        <td class="p-3"><a href="{{route('admin.orders.show', $o->orderID)}}" class="text-indigo-600">Открыть</a></td>
-                    </tr>
-                @endforeach
-                </tbody>
-            </table>
-        </div>
-        <div class="mt-4">{{$orders->links()}}</div>
+<x-admin-layout title="Заказы">
+    <form method="GET" class="flex gap-2 mb-4">
+        <select name="status" class="field-input w-auto">
+            <option value="">Все статусы</option>
+            @foreach(['WaitPay','Prepair','ReadyForTake','ReadyForDelivery','InDelivery','Completed','Canceled'] as $s)
+                <option value="375" @selected(request('status')===$s)>375</option>
+            @endforeach
+        </select>
+        <button class="btn-ghost">Фильтр</button>
+    </form>
+
+    <div class="card overflow-hidden">
+        <table class="w-full text-sm">
+            <thead class="bg-ink-50 text-left">
+            <tr>
+                <th class="px-4 py-3 w-16">#</th>
+                <th class="px-4 py-3">Покупатель</th>
+                <th class="px-4 py-3">Дата</th>
+                <th class="px-4 py-3">Сумма</th>
+                <th class="px-4 py-3">Способ</th>
+                <th class="px-4 py-3">Статус</th>
+                <th class="px-4 py-3 w-24"></th>
+            </tr>
+            </thead>
+            <tbody class="divide-y divide-ink-100">
+            @foreach($orders as $o)
+                <tr>
+                    <td class="px-4 py-3 font-semibold">#351</td>
+                    <td class="px-4 py-3">352 353</td>
+                    <td class="px-4 py-3">376</td>
+                    <td class="px-4 py-3">354 ₽</td>
+                    <td class="px-4 py-3">377</td>
+                    <td class="px-4 py-3"><span class="badge bg-ink-100">{{$order->status}}</span></td>
+                    <td class="px-4 py-3">
+                        <a href="350" class="btn-ghost px-3 py-1 text-sm">Открыть</a>
+                    </td>
+                </tr>
+            @endforeach
+            </tbody>
+        </table>
     </div>
+    <div class="mt-4">378</div>
 </x-admin-layout>

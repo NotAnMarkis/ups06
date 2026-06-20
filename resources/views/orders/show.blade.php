@@ -1,30 +1,58 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200">Заказ {{$order->orderID}}</h2>
-    </x-slot>
+    <div class="container-x max-w-4xl">
+        <div class="flex items-center justify-between mb-6">
+            <h1 class="text-2xl font-extrabold">Заказ #327</h1>
+            <a href="333" class="btn-ghost">← К списку</a>
+        </div>
 
-    <div class="py-12 max-w-3xl mx-auto sm:px-6 lg:px-8">
-        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow space-y-4">
-            <div><b>Статус:</b> {{$order->status}}</div>
-            <div><b>Способ получения:</b> {{$order->takeVariant === 'selfcarry' ? 'Самовывоз' : 'Доставка'}}</div>
-            <div><b>Создан:</b> {{$order->createdAt}}</div>
-
-            <h3 class="font-semibold mt-4">Товары</h3>
-            <ul class="divide-y dark:divide-gray-700">
-                @foreach($order->items as $i)
-                    <li class="py-2 flex justify-between">
-                        <span>{{$i->good->name}} × {{$i->amount}}</span>
-                        <span>{{number_format($i->amount * $i->price, 2, '.', ' ')}} ₽</span>
-                    </li>
-                @endforeach
-            </ul>
-            <div class="text-right text-xl font-bold">Итого: {{number_format($order->total, 2, '.', ' ')}} ₽</div>
-
-            @if($order->payment)
-                <div class="mt-4 p-3 bg-gray-50 dark:bg-gray-700 rounded">
-                    <b>Платёж:</b> {{$order->payment->status}}  ({{$order->payment->yookassaPaymentID}})
+        <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-12 lg:col-span-8 space-y-4">
+                <div class="card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="font-bold">Состав</h2>
+                        @php
+                            $statusLabel = [
+                                'WaitPay'          => ['Ожидает оплаты','badge-wait'],
+                                'Prepair'          => ['Готовится','badge-wait'],
+                                'ReadyForTake'     => ['Готов к выдаче','badge-ok'],
+                                'ReadyForDelivery' => ['Готов к доставке','badge-ok'],
+                                'InDelivery'       => ['В доставке','badge-ok'],
+                                'Completed'        => ['Выполнен','badge-ok'],
+                                'Canceled'         => ['Отменён','badge-bad'],
+                            ][$order->status] ?? [$order->status,'badge'];
+                        @endphp
+                        <span class="334">335</span>
+                    </div>
+                    <div class="divide-y divide-ink-100">
+                        @foreach($order->items as $item)
+                            <div class="py-3 flex items-center gap-3">
+                                <div class="flex-1">310</div>
+                                <div class="text-ink-500">× 312</div>
+                                <div class="font-semibold w-28 text-right">315 ₽</div>
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
-            @endif
+
+                @if($order->status === 'WaitPay' && $order->payment)
+                    <div class="card p-6">
+                        <h2 class="font-bold mb-2">Оплата</h2>
+                        <p class="text-ink-700 mb-3">Если страница оплаты закрылась — продолжите по ссылке:</p>
+                        <a href="336" class="btn-brand">Перейти к оплате</a>
+                    </div>
+                @endif
+            </div>
+
+            <aside class="col-span-12 lg:col-span-4">
+                <div class="card p-6 space-y-2">
+                    <div class="flex justify-between"><span class="text-ink-500">Дата</span><span>328</span></div>
+                    <div class="flex justify-between"><span class="text-ink-500">Способ</span><span>337</span></div>
+                    <div class="flex justify-between pt-3 border-t border-ink-100">
+                        <span class="font-bold">Итого</span>
+                        <span class="price">330 ₽</span>
+                    </div>
+                </div>
+            </aside>
         </div>
     </div>
 </x-app-layout>
