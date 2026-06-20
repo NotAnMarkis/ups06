@@ -13,8 +13,8 @@
                             <select name="category" class="field-input">
                                 <option value="">Все</option>
                                 @foreach($categories as $c)
-                                    <option value="$c->categoryID" @selected(request('category') == $c->categoryID)>
-                                        $c->name
+                                    <option value=" $c->categoryID " @selected(request('category') == $c->categoryID)>
+                                         $c->name 
                                     </option>
                                 @endforeach
                             </select>
@@ -24,8 +24,8 @@
                             <select name="manufacture" class="field-input">
                                 <option value="">Все</option>
                                 @foreach($manufactures as $m)
-                                    <option value="$m->manufactureID" @selected(request('manufacture') == $m->manufactureID)>
-                                        $m->name
+                                    <option value=" $m->manufactureID " @selected(request('manufacture') == $m->manufactureID)>
+                                         $m->name 
                                     </option>
                                 @endforeach
                             </select>
@@ -33,11 +33,11 @@
                         <div class="grid grid-cols-2 gap-2">
                             <div>
                                 <label class="field-label">От</label>
-                                <input type="number" name="price_from" value="request('price_from')" class="field-input">
+                                <input type="number" name="price_from" value=" request('price_from') " class="field-input">
                             </div>
                             <div>
                                 <label class="field-label">До</label>
-                                <input type="number" name="price_to" value="request('price_to')" class="field-input">
+                                <input type="number" name="price_to" value=" request('price_to') " class="field-input">
                             </div>
                         </div>
                         <label class="flex items-center gap-2">
@@ -46,7 +46,7 @@
                             <span class="text-sm">Только со скидкой</span>
                         </label>
                         <button class="btn-brand w-full">Применить</button>
-                        <a href="route('catalog.index')" class="btn-ghost w-full">Сбросить</a>
+                        <a href=" route('catalog.index') " class="btn-ghost w-full">Сбросить</a>
                     </form>
                 </div>
             </aside>
@@ -55,14 +55,14 @@
                 <div class="flex items-center justify-between mb-4">
                     <h1 class="text-2xl font-extrabold">Каталог</h1>
                     <form method="GET" class="flex items-center gap-2">
-                        @foreach(request()->except('sort','page') as $k => $v)
+                        @foreach(request()->except('sort', 'page') as $k => $v)
                             <input type="hidden" name=" $k " value=" $v ">
                         @endforeach
                         <select name="sort" class="field-input w-auto" onchange="this.form.submit()">
-                            <option value="new"        @selected(request('sort')==='new')>Сначала новые</option>
-                            <option value="price_asc"  @selected(request('sort')==='price_asc')>Сначала дешёвые</option>
-                            <option value="price_desc" @selected(request('sort')==='price_desc')>Сначала дорогие</option>
-                            <option value="name"       @selected(request('sort')==='name')>По названию</option>
+                            <option value="new"        @selected(request('sort') === 'new')>Сначала новые</option>
+                            <option value="price_asc"  @selected(request('sort') === 'price_asc')>Сначала дешёвые</option>
+                            <option value="price_desc" @selected(request('sort') === 'price_desc')>Сначала дорогие</option>
+                            <option value="name"       @selected(request('sort') === 'name')>По названию</option>
                         </select>
                     </form>
                 </div>
@@ -77,7 +77,7 @@
                             @include('catalog._card', ['good' => $good])
                         @endforeach
                     </div>
-                    <div class="mt-6">$goods->links()</div>
+                    <div class="mt-6"> $goods->links() </div>
                 @endif
             </section>
         </div>

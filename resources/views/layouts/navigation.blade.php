@@ -42,14 +42,14 @@
                         <a href=" route('orders.index') " class="btn-ghost">Заказы</a>
                     @endif
 
-                    <div x-data="{open:false}" class="relative">
-                        <button @click="open=!open" class="btn-ghost">
+                    <div x-data="{ open: false }" class="relative">
+                        <button @click="open = !open" class="btn-ghost">
                              auth()->user()->name 
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
-                        <div x-show="open" @click.outside="open=false" x-cloak
+                        <div x-show="open" @click.outside="open = false" x-cloak
                              class="absolute right-0 mt-2 w-48 card py-1 z-50">
                             @if(auth()->user()->role !== 'admin')
                                 <a href=" route('profile.edit') " class="block px-4 py-2 hover:bg-ink-50">Профиль</a>

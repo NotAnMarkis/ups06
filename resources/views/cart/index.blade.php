@@ -25,7 +25,8 @@
                             </div>
 
                             <form method="POST" action=" route('cart.update', $item->goodID) " class="flex items-center gap-1">
-                                @csrf @method('PATCH')
+                                @csrf
+                                @method('PATCH')
                                 <input type="number" name="amount" value=" $item->amount " min="1" max=" $item->good->quantity "
                                        class="field-input w-20 text-center">
                                 <button class="btn-ghost px-3">OK</button>
@@ -34,7 +35,8 @@
                             <div class="price w-28 text-right"> number_format($item->good->price * $item->amount, 0, '.', ' ')  ₽</div>
 
                             <form method="POST" action=" route('cart.destroy', $item->goodID) ">
-                                @csrf @method('DELETE')
+                                @csrf
+                                @method('DELETE')
                                 <button class="text-ink-500 hover:text-red-600 p-2" title="Удалить">
                                     ✕
                                 </button>
