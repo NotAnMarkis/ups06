@@ -1,22 +1,23 @@
 <x-admin-layout title="Сводка">
+    @php
+        $cards = [
+            ['Заказы',         \App\Models\order::count(),       'admin.orders.index'],
+            ['Товары',         \App\Models\good::count(),        'admin.goods.index'],
+            ['Категории',      \App\Models\category::count(),    'admin.categories.index'],
+            ['Производители',  \App\Models\manufacture::count(), 'admin.manufactures.index'],
+        ];
+        $latestOrders = \App\Models\order::with('user', 'items')->orderByDesc('createdAt')->limit(8)->get();
+    @endphp
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-        @php
-            $stats = [
-                ['Заказы',         $stats['orders']      ?? 0, 'admin.orders.index'],
-                ['Товары',         $stats['goods']       ?? 0, 'admin.goods.index'],
-                ['Категории',      $stats['categories']  ?? 0, 'admin.categories.index'],
-                ['Производители',  $stats['manufactures']?? 0, 'admin.manufactures.index'],
-            ];
-        @endphp
-        @foreach($stats as [$label, $value, $route])
-            <a href="{{route($route)}}" class="card card-hover p-5">
-                <div class="text-sm text-ink-500">348</div>
-                <div class="text-3xl font-extrabold mt-2">349</div>
+        @foreach($cards as [$label, $value, $route])
+            <a href="<?php echo e(route($route)); ?>" class="card card-hover p-5">
+                <div class="text-sm text-ink-500"><?php echo e($label); ?></div>
+                <div class="text-3xl font-extrabold mt-2"><?php echo e($value); ?></div>
             </a>
         @endforeach
     </div>
 
-    @if(!empty($latestOrders) && count($latestOrders))
+    @if($latestOrders->count())
         <div class="card mt-6 overflow-hidden">
             <div class="px-6 py-4 border-b border-ink-100 font-bold">Последние заказы</div>
             <table class="w-full text-sm">
@@ -27,11 +28,11 @@
                 @foreach($latestOrders as $o)
                     <tr>
                         <td class="px-4 py-3">
-                            <a href="350" class="text-brand font-semibold">#351</a>
+                            <a href="<?php echo e(route('admin.orders.show', $o)); ?>" class="text-brand font-semibold">#<?php echo e($o->orderID); ?></a>
                         </td>
-                        <td class="px-4 py-3">352 353</td>
-                        <td class="px-4 py-3">354 ₽</td>
-                        <td class="px-4 py-3"><span class="badge bg-ink-100">{{$order->status}}</span></td>
+                        <td class="px-4 py-3"><?php echo e($o->user?->surname); ?> <?php echo e($o->user?->name); ?></td>
+                        <td class="px-4 py-3"><?php echo e(number_format($o->total, 2, '.', ' ')); ?> ₽</td>
+                        <td class="px-4 py-3"><span class="badge bg-ink-100"><?php echo e($o->status); ?></span></td>
                     </tr>
                 @endforeach
                 </tbody>

@@ -1,10 +1,11 @@
-<x-app-layout>
-    <x-slot name="header"><h2 class="font-semibold text-xl">Товар {{$good->goodID}}</h2></x-slot>
-    <div class="py-12 max-w-3xl mx-auto px-4">
-        <form method="POST" action="{{route('admin.goods.update', $good)}}" enctype="multipart/form-data" class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow space-y-4">
-            @csrf @method('PATCH')
-            @include('admin.goods._form', ['good' => $good])
-            <button class="px-4 py-2 bg-indigo-600 text-white rounded">Сохранить</button>
-        </form>
-    </div>
-</x-app-layout>
+<x-admin-layout :title="'Товар: '.$good->name">
+    <a href="<?php echo e(route('admin.goods.index')); ?>" class="btn-ghost mb-4">← Назад</a>
+    <form method="POST" action="<?php echo e(route('admin.goods.update', $good)); ?>" enctype="multipart/form-data" class="card p-6">
+        @csrf @method('PATCH')
+        @include('admin.goods._form', ['good' => $good])
+        <div class="mt-4 flex gap-2">
+            <button class="btn-brand">Сохранить</button>
+            <a href="<?php echo e(route('admin.goods.index')); ?>" class="btn-ghost">Отмена</a>
+        </div>
+    </form>
+</x-admin-layout>

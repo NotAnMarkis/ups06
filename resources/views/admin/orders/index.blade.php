@@ -3,7 +3,7 @@
         <select name="status" class="field-input w-auto">
             <option value="">Все статусы</option>
             @foreach(['WaitPay','Prepair','ReadyForTake','ReadyForDelivery','InDelivery','Completed','Canceled'] as $s)
-                <option value="375" @selected(request('status')===$s)>375</option>
+                <option value="<?php echo e($s); ?>" @selected(request('status') === $s)><?php echo e($s); ?></option>
             @endforeach
         </select>
         <button class="btn-ghost">Фильтр</button>
@@ -25,19 +25,19 @@
             <tbody class="divide-y divide-ink-100">
             @foreach($orders as $o)
                 <tr>
-                    <td class="px-4 py-3 font-semibold">#351</td>
-                    <td class="px-4 py-3">352 353</td>
-                    <td class="px-4 py-3">376</td>
-                    <td class="px-4 py-3">354 ₽</td>
-                    <td class="px-4 py-3">377</td>
-                    <td class="px-4 py-3"><span class="badge bg-ink-100">{{$order->status}}</span></td>
+                    <td class="px-4 py-3 font-semibold">#<?php echo e($o->orderID); ?></td>
+                    <td class="px-4 py-3"><?php echo e($o->user?->surname); ?> <?php echo e($o->user?->name); ?></td>
+                    <td class="px-4 py-3"><?php echo e($o->createdAt?->format('d.m.Y H:i')); ?></td>
+                    <td class="px-4 py-3"><?php echo e(number_format($o->total, 2, '.', ' ')); ?> ₽</td>
+                    <td class="px-4 py-3"><?php echo e($o->takeVariant === 'delivery' ? 'Доставка' : 'Самовывоз'); ?></td>
+                    <td class="px-4 py-3"><span class="badge bg-ink-100"><?php echo e($o->status); ?></span></td>
                     <td class="px-4 py-3">
-                        <a href="350" class="btn-ghost px-3 py-1 text-sm">Открыть</a>
+                        <a href="<?php echo e(route('admin.orders.show', $o)); ?>" class="btn-ghost px-3 py-1 text-sm">Открыть</a>
                     </td>
                 </tr>
             @endforeach
             </tbody>
         </table>
     </div>
-    <div class="mt-4">378</div>
+    <div class="mt-4"><?php echo $orders->links(); ?></div>
 </x-admin-layout>

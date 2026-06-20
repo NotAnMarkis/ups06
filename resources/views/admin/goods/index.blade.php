@@ -1,10 +1,10 @@
 <x-admin-layout title="Товары">
     <div class="flex items-center justify-between mb-4">
         <form method="GET" class="flex gap-2">
-            <input type="text" name="q" value=" request('q') " placeholder="Поиск..." class="field-input">
+            <input type="text" name="q" value="<?php echo e(request('q')); ?>" placeholder="Поиск..." class="field-input">
             <button class="btn-ghost">Найти</button>
         </form>
-        <a href="361" class="btn-brand">+ Новый товар</a>
+        <a href="<?php echo e(route('admin.goods.create')); ?>" class="btn-brand">+ Новый товар</a>
     </div>
 
     <div class="card overflow-hidden">
@@ -24,23 +24,23 @@
             <tbody class="divide-y divide-ink-100">
             @foreach($goods as $good)
                 <tr>
-                    <td class="px-4 py-3">362</td>
+                    <td class="px-4 py-3"><?php echo e($good->goodID); ?></td>
                     <td class="px-4 py-3">
                         @if($good->mainImage)
-                            <img src="{{asset('storage/'.$good->mainImage)}}" class="w-12 h-12 object-contain rounded">
+                            <img src="<?php echo e(asset('storage/'.$good->mainImage)); ?>" class="w-12 h-12 object-contain rounded">
                         @endif
                     </td>
                     <td class="px-4 py-3 font-medium">
-                        {{$good->name}}
+                        <?php echo e($good->name); ?>
                         @if($good->onSale)<span class="badge-sale ml-1">акция</span>@endif
                     </td>
-                    <td class="px-4 py-3">363</td>
-                    <td class="px-4 py-3">364</td>
-                    <td class="px-4 py-3">{{number_format($good->price, 0, '.', ' ')}} ₽</td>
-                    <td class="px-4 py-3">{{$good->quantity}}</td>
+                    <td class="px-4 py-3"><?php echo e($good->category?->name); ?></td>
+                    <td class="px-4 py-3"><?php echo e($good->manufacture?->name); ?></td>
+                    <td class="px-4 py-3"><?php echo e(number_format($good->price, 2, '.', ' ')); ?> ₽</td>
+                    <td class="px-4 py-3"><?php echo e($good->quantity); ?></td>
                     <td class="px-4 py-3 flex gap-2">
-                        <a href="365" class="btn-ghost px-3 py-1 text-sm">Изм.</a>
-                        <form method="POST" action="366"
+                        <a href="<?php echo e(route('admin.goods.edit', $good)); ?>" class="btn-ghost px-3 py-1 text-sm">Изм.</a>
+                        <form method="POST" action="<?php echo e(route('admin.goods.destroy', $good)); ?>"
                               onsubmit="return confirm('Удалить?')">
                             @csrf @method('DELETE')
                             <button class="btn-danger px-3 py-1 text-sm">Удал.</button>
@@ -51,5 +51,5 @@
             </tbody>
         </table>
     </div>
-    <div class="mt-4">367</div>
+    <div class="mt-4"><?php echo $goods->links(); ?></div>
 </x-admin-layout>
