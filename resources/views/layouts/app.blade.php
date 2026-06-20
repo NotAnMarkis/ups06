@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{csrf_token()}}">
-    <title> config('app.name', 'ddn') </title>
+    <title>{{config('app.name', 'ddn')}}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="font-sans">
@@ -28,7 +28,7 @@
 
 <footer class="border-t border-ink-100 bg-white mt-16">
     <div class="container-x py-8 text-sm text-ink-500 flex flex-wrap gap-4 justify-between">
-        <div>©  date('Y')  хто я?.</div>
+        <div>© {{date('Y')}} хто я?.</div>
         <div>Контакты: тут никого нет</div>
     </div>
 </footer>

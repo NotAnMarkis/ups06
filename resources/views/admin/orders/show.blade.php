@@ -24,7 +24,7 @@
                 <label class="block text-sm font-medium">Статус</label>
                 <select name="status" class="mt-1 w-full rounded-md">
                     @foreach(['WaitPay','Prepair','ReadyForTake','ReadyForDelivery','InDelivery','Completed','Canceled'] as $st)
-                        <option value="{{$st}}" @selected($order->status === $st)> $st </option>
+                        <option value="{{$st}}" @selected($order->status === $st)>{{$st}}</option>
                     @endforeach
                 </select>
             </div>

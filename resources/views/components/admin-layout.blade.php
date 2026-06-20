@@ -46,7 +46,7 @@
             @if(session('success'))
                 <div class="card p-3 mb-4 border-l-4 border-green-500 text-green-700">{{session('success')}}</div>
             @endif
-            $slot
+            {{$slot}}
         </div>
     </main>
 </div>
