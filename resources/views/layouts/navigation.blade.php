@@ -1,17 +1,15 @@
 <nav class="bg-white border-b border-ink-100 sticky top-0 z-40">
     <div class="container-x">
         <div class="flex items-center h-16 gap-6">
-            <!-- Лого -->
-            <a href="{{route('catalog.index')}}" class="flex items-center gap-2">
+            <a href=" route('catalog.index') " class="flex items-center gap-2">
                 <div class="w-9 h-9 rounded-xl2 bg-brand flex items-center justify-center text-white font-extrabold">U</div>
                 <span class="font-extrabold text-lg tracking-tight">UPS<span class="text-brand">06</span></span>
             </a>
 
-            <!-- Поиск (только для гостей и пользователей) -->
             @if(!auth()->check() || auth()->user()->role !== 'admin')
-                <form action="{{route('catalog.index')}}" method="GET" class="flex-1 max-w-2xl">
+                <form action=" route('catalog.index') " method="GET" class="flex-1 max-w-2xl">
                     <div class="relative">
-                        <input type="text" name="q" value=" request('q') "
+                        <input type="text" name="search" value=" request('search') "
                                placeholder="Поиск по каталогу..."
                                class="field-input pl-10 pr-4 py-2">
                         <svg class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-ink-500"
@@ -26,39 +24,37 @@
             <div class="ml-auto flex items-center gap-2">
                 @auth
                     @if(auth()->user()->role === 'admin')
-                        <a href="{{route('admin.dashboard')}}" class="btn-ghost">
-                            Админ-панель
-                        </a>
+                        <a href=" route('admin.dashboard') " class="btn-ghost">Админ-панель</a>
                     @else
-                        <a href="{{route('cart.index')}}" class="btn-ghost relative">
+                        <a href=" route('cart.index') " class="btn-ghost relative">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                       d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9m-9-9v9m4-9v9"/>
                             </svg>
                             Корзина
-                            @php($cartCount = auth()->user()->cart()->sum('amount'))
+                            @php($cartCount = (int) auth()->user()->bin()->sum('amount'))
                             @if($cartCount > 0)
                                 <span class="absolute -top-1 -right-1 bg-brand text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
-                                    {{$cartCount}}
+                                     $cartCount 
                                 </span>
                             @endif
                         </a>
-                        <a href="{{route('orders.index')}}" class="btn-ghost">Заказы</a>
+                        <a href=" route('orders.index') " class="btn-ghost">Заказы</a>
                     @endif
 
                     <div x-data="{open:false}" class="relative">
                         <button @click="open=!open" class="btn-ghost">
-                            auth()->user()->name
+                             auth()->user()->name 
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
-                        <div x-show="open" @click.outside="open=false"
+                        <div x-show="open" @click.outside="open=false" x-cloak
                              class="absolute right-0 mt-2 w-48 card py-1 z-50">
                             @if(auth()->user()->role !== 'admin')
-                                <a href="{{route('profile.edit')}}" class="block px-4 py-2 hover:bg-ink-50">Профиль</a>
+                                <a href=" route('profile.edit') " class="block px-4 py-2 hover:bg-ink-50">Профиль</a>
                             @endif
-                            <form method="POST" action="{{route('logout')}}">
+                            <form method="POST" action=" route('logout') ">
                                 @csrf
                                 <button class="w-full text-left px-4 py-2 hover:bg-ink-50 text-red-600">
                                     Выйти
@@ -67,8 +63,8 @@
                         </div>
                     </div>
                 @else
-                    <a href="{{route('login')}}" class="btn-ghost">Войти</a>
-                    <a href="{{route('register')}}" class="btn-brand">Регистрация</a>
+                    <a href=" route('login') " class="btn-ghost">Войти</a>
+                    <a href=" route('register') " class="btn-brand">Регистрация</a>
                 @endauth
             </div>
         </div>
