@@ -24,6 +24,10 @@ class user extends authUser
         ];
     }
 
+    public function isAdmin(): bool {
+        return $this->role === 'admin';
+    }
+
     public function orders() {
         return $this->hasMany(order::class, 'userID', 'userID');
     }

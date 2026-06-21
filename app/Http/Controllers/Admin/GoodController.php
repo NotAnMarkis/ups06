@@ -9,6 +9,8 @@ use App\Models\category;
 use App\Models\good;
 use App\Models\manufacture;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class GoodController extends Controller
 {
@@ -28,16 +30,24 @@ class GoodController extends Controller
     }
 
     public function create() {
+        if (category::count() === 0) {
+            return redirect()->route('admin.categories.create')
+                ->with('error', 'Нельзя создать товар: сначала добавьте хотя бы одну категорию.');
+        }
         return view('admin.goods.create', [
             'categories'   => category::orderBy('name')->get(),
             'manufactures' => manufacture::orderBy('name')->get(),
+            'attrMap'      => $this->attributeMap(),
+            'values'       => [],
         ]);
     }
 
     public function store(StoreGoodRequest $request) {
         $data = $request->validated();
-        unset($data['mainImage'], $data['secImage'], $data['thirdImage']);
 
+        $attrValues = $this->validateAttributes($data['categoryID'], (array) $request->input('attrs', []));
+
+        unset($data['mainImage'], $data['secImage'], $data['thirdImage']);
         $data['mainImage'] = $request->file('mainImage')->store('goods', 'public');
         if ($request->hasFile('secImage')) {
             $data['secImage'] = $request->file('secImage')->store('goods', 'public');
@@ -47,22 +57,29 @@ class GoodController extends Controller
         }
         $data['onSale'] = (bool) ($data['onSale'] ?? false);
 
-        good::create($data);
+        $good = good::create($data);
+        $this->syncGoodAttributes($good, $attrValues);
+
         return redirect()->route('admin.goods.index')->with('ok', 'Товар создан');
     }
 
     public function edit(good $good) {
+        $good->load('goodAttributes');
         return view('admin.goods.edit', [
             'good'         => $good,
             'categories'   => category::orderBy('name')->get(),
             'manufactures' => manufacture::orderBy('name')->get(),
+            'attrMap'      => $this->attributeMap(),
+            'values'       => $good->goodAttributes->pluck('value', 'attributeID')->toArray(),
         ]);
     }
 
     public function update(UpdateGoodRequest $request, good $good) {
         $data = $request->validated();
-        unset($data['mainImage'], $data['secImage'], $data['thirdImage']);
 
+        $attrValues = $this->validateAttributes($data['categoryID'], (array) $request->input('attrs', []));
+
+        unset($data['mainImage'], $data['secImage'], $data['thirdImage']);
         if ($request->hasFile('mainImage')) {
             $data['mainImage'] = $request->file('mainImage')->store('goods', 'public');
         }
@@ -75,11 +92,100 @@ class GoodController extends Controller
         $data['onSale'] = (bool) ($data['onSale'] ?? false);
 
         $good->update($data);
+        $this->syncGoodAttributes($good, $attrValues);
+
         return redirect()->route('admin.goods.index')->with('ok', 'Сохранено');
     }
 
     public function destroy(good $good) {
         $good->delete();
         return back()->with('ok', 'Удалено');
+    }
+
+    private function attributeMap(): array {
+        $map = [];
+        foreach (category::with('attributesSets.attributes')->get() as $cat) {
+            $items = [];
+            foreach ($cat->attributesSets as $set) {
+                $a = $set->attributes;
+                if (!$a) {
+                    continue;
+                }
+                $items[] = [
+                    'id'       => $a->attributeID,
+                    'name'     => $a->name,
+                    'baseType' => $a->baseType(),
+                    'options'  => $a->options(),
+                ];
+            }
+            $map[$cat->categoryID] = $items;
+        }
+        return $map;
+    }
+
+    private function validateAttributes($categoryID, array $input): array {
+        $category = category::with('attributesSets.attributes')->find($categoryID);
+        $result = [];
+        $errors = [];
+
+        if ($category) {
+            foreach ($category->attributesSets as $set) {
+                $a = $set->attributes;
+                if (!$a) {
+                    continue;
+                }
+                $key = $a->attributeID;
+                $raw = isset($input[$key]) ? trim((string) $input[$key]) : '';
+                $base = $a->baseType();
+
+                if ($raw === '') {
+                    $errors["attrs.$key"] = 'Заполните атрибут «' . $a->name . '».';
+                    continue;
+                }
+
+                if ($base === 'number') {
+                    if (!preg_match('/^-?\\d+$/', $raw)) {
+                        $errors["attrs.$key"] = 'Атрибут «' . $a->name . '» должен быть целым числом.';
+                        continue;
+                    }
+                } elseif ($base === 'float') {
+                    $normalized = str_replace(',', '.', $raw);
+                    if (!is_numeric($normalized)) {
+                        $errors["attrs.$key"] = 'Атрибут «' . $a->name . '» должен быть числом.';
+                        continue;
+                    }
+                    $raw = $normalized;
+                } elseif ($base === 'boolean') {
+                    if (!in_array($raw, ['Да', 'Нет'], true)) {
+                        $errors["attrs.$key"] = 'Атрибут «' . $a->name . '» — выберите Да или Нет.';
+                        continue;
+                    }
+                } elseif ($base === 'list') {
+                    if (!in_array($raw, $a->options(), true)) {
+                        $errors["attrs.$key"] = 'Атрибут «' . $a->name . '» — выберите значение из списка.';
+                        continue;
+                    }
+                }
+
+                $result[$key] = $raw;
+            }
+        }
+
+        if (!empty($errors)) {
+            throw ValidationException::withMessages($errors);
+        }
+
+        return $result;
+    }
+
+    private function syncGoodAttributes(good $good, array $values): void {
+        DB::table('goodsAttributes')->where('goodID', $good->goodID)->delete();
+        foreach ($values as $attributeID => $value) {
+            DB::table('goodsAttributes')->insert([
+                'goodID'      => $good->goodID,
+                'attributeID' => $attributeID,
+                'value'       => $value,
+            ]);
+        }
     }
 }

@@ -70,6 +70,20 @@
                     <h2 class="text-xl font-bold mb-2">Описание</h2>
                     <p class="text-ink-700 leading-relaxed whitespace-pre-line"><?php echo e($good->description); ?></p>
                 </div>
+
+                @if($good->goodAttributes->count())
+                    <div class="mt-6">
+                        <h2 class="text-xl font-bold mb-2">Характеристики</h2>
+                        <div class="card divide-y divide-ink-100">
+                            @foreach($good->goodAttributes as $ga)
+                                <div class="flex justify-between px-4 py-2 text-sm">
+                                    <span class="text-ink-500"><?php echo e($ga->attribute?->name); ?></span>
+                                    <span class="font-medium text-ink-900"><?php echo e($ga->value); ?></span>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
             </div>
         </div>
     </div>
