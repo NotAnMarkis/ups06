@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('allAttributes', function (Blueprint $table) {
             $table->id('attributeID');
             $table->string('name', 50);
+            $table->string('type', 255);
             $table->timestamp('createdAt')->default(DB::raw('CURRENT_TIMESTAMP'));
             $table->timestamp('updatedAt')->default(DB::raw('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'));
         });
