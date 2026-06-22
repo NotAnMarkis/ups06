@@ -24,7 +24,7 @@ class CheckoutController extends Controller
         $items = cart::with('good')->where('userID', $userID)->get();
         abort_if($items->isEmpty(), 400, 'Корзина пуста');
 
-        $order = DB::transaction(function () use ($items, $userID, $request) {
+        $info = DB::transaction(function () use ($items, $userID, $request, $yk) {
             $order = order::create([
                 'userID' => $userID,
                 'status' => 'WaitPay',
@@ -44,18 +44,21 @@ class CheckoutController extends Controller
                 $ci->good->decrement('quantity', $ci->amount);
             }
 
+            $order = $order->fresh()->load('items.good', 'user');
+
+            $info = $yk->createPayment($order);
+
+            payment::create([
+                'orderID' => $order->orderID,
+                'yookassaPaymentID' => $info['id'],
+                'status' => $info['status'],
+                'amount' => $order->total,
+            ]);
+
             cart::where('userID', $userID)->delete();
-            return $order->fresh()->load('items.goods', 'user');
+
+            return $info;
         });
-
-        $info = $yk->createPayment($order);
-
-        payment::create([
-            'orderID' => $order->orderID,
-            'yookassaPaymentID' => $info['id'],
-            'status' => $info['status'],
-            'amount' => $order->total,
-        ]);
 
         return redirect()->away($info['url']);
     }
