@@ -1,14 +1,17 @@
 <x-admin-layout title="Товары">
     @php($hasCategories = \App\Models\category::exists())
+    @php($hasManufactures = \App\Models\manufacture::exists())
     <div class="flex items-center justify-between mb-4">
         <form method="GET" class="flex gap-2">
             <input type="text" name="q" value="<?php echo e(request('q')); ?>" placeholder="Поиск..." class="field-input">
             <button class="btn-ghost">Найти</button>
         </form>
-        @if($hasCategories)
+        @if($hasCategories && $hasManufactures)
             <a href="<?php echo e(route('admin.goods.create')); ?>" class="btn-brand">+ Новый товар</a>
-        @else
+        @elseif(!$hasCategories)
             <span class="text-sm text-red-600">Создание товара недоступно: нет ни одной категории</span>
+        @else
+            <span class="text-sm text-red-600">Создание товара недоступно: нет ни одного производителя</span>
         @endif
     </div>
 
