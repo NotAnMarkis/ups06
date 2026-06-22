@@ -44,7 +44,7 @@ class CheckoutController extends Controller
                 $ci->good->decrement('quantity', $ci->amount);
             }
 
-            $order = $order->fresh()->load('items.good', 'user');
+            $order = $order->fresh()->load('items.goods', 'user');
 
             $info = $yk->createPayment($order);
 

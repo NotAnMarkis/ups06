@@ -25,7 +25,7 @@ class YooKassaService
         $items = [];
         foreach ($order->items as $item) {
             $items[] = [
-                'description' => mb_substr($item->good->name, 0, 128),
+                'description' => mb_substr($item->goods->name, 0, 128),
                 'quantity'    => $item->amount,
                 'amount'      => [
                     'value'    => number_format($item->price, 2, '.', ''),
