@@ -21,12 +21,12 @@
         </div>
         <div>
             <x-input-label for="phone" value="Телефон" />
-            <x-text-input id="phone" name="phone" type="tel" :value="old('phone')" required />
+            <x-text-input id="phone" name="phone" type="tel" :value="old('phone')" />
             <x-input-error :messages="$errors->get('phone')" class="mt-1 text-sm text-red-600" />
         </div>
         <div>
             <x-input-label for="email" value="Email" />
-            <x-text-input id="email" name="email" type="email" :value="old('email')" required />
+            <x-text-input id="email" name="email" type="email" :value="old('email')"/>
             <x-input-error :messages="$errors->get('email')" class="mt-1 text-sm text-red-600" />
         </div>
         <div>
