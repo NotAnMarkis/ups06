@@ -45,7 +45,7 @@ class CheckoutController extends Controller
             }
 
             cart::where('userID', $userID)->delete();
-            return $order->fresh()->load('items.good', 'user');
+            return $order->fresh()->load('items.goods', 'user');
         });
 
         $info = $yk->createPayment($order);
