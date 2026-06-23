@@ -10,11 +10,15 @@ class YooKassaService
     private Client $client;
 
     public function __construct() {
+        $shopId = config('services.yookassa.shop_id');
+        $secretKey = config('services.yookassa.secret_key');
+
+        if (blank($shopId) || blank($secretKey)) {
+            abort(500, 'Платёжная система не настроена: задайте SHOP_ID и SECRET_SHOP_KEY в .env');
+        }
+
         $this->client = new Client();
-        $this->client->setAuth(
-            config('services.yookassa.shop_id'),
-            config('services.yookassa.secret_key'),
-        );
+        $this->client->setAuth((string) $shopId, (string) $secretKey);
     }
 
     public function createPayment(order $order): array {

@@ -34,6 +34,10 @@ class GoodController extends Controller
             return redirect()->route('admin.categories.create')
                 ->with('error', 'Нельзя создать товар: сначала добавьте хотя бы одну категорию.');
         }
+        if (manufacture::count() === 0) {
+            return redirect()->route('admin.manufactures.create')
+                ->with('error', 'Нельзя создать товар: сначала добавьте хотя бы одного производителя.');
+        }
         return view('admin.goods.create', [
             'categories'   => category::orderBy('name')->get(),
             'manufactures' => manufacture::orderBy('name')->get(),
@@ -43,6 +47,11 @@ class GoodController extends Controller
     }
 
     public function store(StoreGoodRequest $request) {
+        if (category::count() === 0 || manufacture::count() === 0) {
+            return redirect()->route('admin.goods.index')
+                ->with('error', 'Нельзя создать товар: нужны хотя бы одна категория и один производитель.');
+        }
+
         $data = $request->validated();
 
         $attrValues = $this->validateAttributes($data['categoryID'], (array) $request->input('attrs', []));
