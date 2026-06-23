@@ -7,7 +7,7 @@ use App\Models\order;
 class OrderController extends Controller
 {
     public function index() {
-        $orders = order::with('items.good', 'payment')->where('userID', auth()->id())->orderByDesc('createdAt')->paginate(20);
+        $orders = order::with('items.goods', 'payment')->where('userID', auth()->id())->orderByDesc('createdAt')->paginate(20);
         return view('orders.index', compact('orders'));
     }
 
