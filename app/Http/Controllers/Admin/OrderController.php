@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\order;
+use App\Services\YooKassaService;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
@@ -20,7 +21,7 @@ class OrderController extends Controller
     }
 
     public function show(order $order) {
-        $order->load('items.goods', 'payment', 'user');
+        $order->load('items.goods.category', 'items.goods.manufacture', 'payment', 'user');
         return view('admin.orders.show', compact('order'));
     }
 
@@ -30,5 +31,17 @@ class OrderController extends Controller
         ]);
         $order->update($data);
         return back()->with('ok', 'Статус обновлён');
+    }
+
+    public function checkPayment(order $order) {
+        try {
+            $status = app(YooKassaService::class)->refreshOrderPaymentStatus($order);
+        } catch (\Throwable $e) {
+            return back()->with('error', 'Не удалось проверить платёж: '.$e->getMessage());
+        }
+        if ($status === 'succeeded') {
+            return back()->with('ok', 'Оплата подтверждена, заказ переведён в «Подготовка».');
+        }
+        return back()->with('error', 'Оплата пока не поступила (статус: '.($status ?? 'неизвестен').').');
     }
 }

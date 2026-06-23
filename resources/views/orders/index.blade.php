@@ -5,6 +5,7 @@
         @if($orders->isEmpty())
             <div class="card p-12 text-center text-ink-500">У вас пока нет заказов</div>
         @else
+            @php $labels = \App\Models\order::STATUS_LABELS; @endphp
             <div class="space-y-3">
                 @foreach($orders as $order)
                     @php
@@ -15,15 +16,6 @@
                             'Canceled'                           => 'badge-bad',
                             default                              => 'badge',
                         };
-                        $statusLabel = [
-                            'WaitPay'          => 'Ожидает оплаты',
-                            'Prepair'          => 'Готовится',
-                            'ReadyForTake'     => 'Готов к выдаче',
-                            'ReadyForDelivery' => 'Готов к доставке',
-                            'InDelivery'       => 'В доставке',
-                            'Completed'        => 'Выполнен',
-                            'Canceled'         => 'Отменён',
-                        ][$order->status] ?? $order->status;
                     @endphp
                     <a href="<?php echo e(route('orders.show', $order->orderID)); ?>"
                        class="card card-hover p-4 flex items-center gap-4">
@@ -34,7 +26,7 @@
                             <div class="font-semibold">Заказ от <?php echo e($order->createdAt->format('d.m.Y H:i')); ?></div>
                             <div class="text-sm text-ink-500"><?php echo e($order->items->count()); ?> поз. · <?php echo e(number_format($order->total, 2, '.', ' ')); ?> ₽</div>
                         </div>
-                        <span class="<?php echo e($statusClass); ?>"><?php echo e($statusLabel); ?></span>
+                        <span class="<?php echo e($statusClass); ?>"><?php echo e($labels[$order->status] ?? $order->status); ?></span>
                     </a>
                 @endforeach
             </div>

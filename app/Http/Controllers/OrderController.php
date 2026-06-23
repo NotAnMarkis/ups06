@@ -34,4 +34,17 @@ class OrderController extends Controller
 
         return view('orders.show', compact('order', 'payUrl'));
     }
+
+    public function checkPayment(order $order) {
+        abort_unless($order->userID === auth()->id(), 403);
+        try {
+            $status = app(YooKassaService::class)->refreshOrderPaymentStatus($order);
+        } catch (\Throwable $e) {
+            return back()->with('error', 'Не удалось проверить платёж: '.$e->getMessage());
+        }
+        if ($status === 'succeeded') {
+            return back()->with('ok', 'Оплата подтверждена, заказ передан в подготовку.');
+        }
+        return back()->with('error', 'Оплата пока не поступила (статус: '.($status ?? 'неизвестен').').');
+    }
 }

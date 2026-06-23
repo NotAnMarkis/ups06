@@ -31,7 +31,7 @@ class YooKassaService
                     'value'    => number_format($item->price, 2, '.', ''),
                     'currency' => 'RUB',
                 ],
-                'vat_code'        => 1, // 1 = без НДС (УСН). Для ОСН поставь 4 (НДС 20%)
+                'vat_code'        => 1,
                 'payment_subject' => 'commodity',
                 'payment_mode'    => 'full_payment',
             ];
@@ -60,6 +60,27 @@ class YooKassaService
             'status' => $payment->getStatus(),
             'url'    => $payment->getConfirmation()->getConfirmationUrl(),
         ];
+    }
+
+    /**
+     * Синхронизирует статус платежа из ЮKassa. Если оплачено и заказ ещё ждёт
+     * оплаты — переводит заказ в статус Prepair. Возвращает статус платежа.
+     */
+    public function refreshOrderPaymentStatus(order $order): ?string {
+        if (!$order->payment) {
+            return null;
+        }
+
+        $info = $this->getPaymentInfo($order->payment->yookassaPaymentID);
+        $status = $info->getStatus();
+
+        $order->payment->update(['status' => $status]);
+
+        if ($status === 'succeeded' && $order->status === 'WaitPay') {
+            $order->update(['status' => 'Prepair']);
+        }
+
+        return $status;
     }
 
     public function getPaymentInfo(string $paymentId) {

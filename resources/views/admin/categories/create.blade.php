@@ -1,6 +1,6 @@
 <x-admin-layout title="Новая категория">
     <a href="<?php echo e(route('admin.categories.index')); ?>" class="btn-ghost mb-4">← Назад</a>
-    <form method="POST" action="<?php echo e(route('admin.categories.store')); ?>" class="card p-6 max-w-xl">
+    <form method="POST" action="<?php echo e(route('admin.categories.store')); ?>" class="card p-6 w-full">
         @csrf
         @include('admin.categories._form', ['category' => null])
         <div class="mt-4 flex gap-2">

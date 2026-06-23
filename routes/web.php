@@ -34,6 +34,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+    Route::post('/orders/{order}/check-payment', [OrderController::class, 'checkPayment'])->name('orders.check-payment');
 });
 
 Route::post('/webhooks/yookassa', [YookassaWebhookController::class, 'handle']);
@@ -48,6 +49,7 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->name('admin.')->group(fun
     Route::get('/orders', [App\Http\Controllers\Admin\OrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/{order}', [App\Http\Controllers\Admin\OrderController::class, 'show'])->name('orders.show');
     Route::patch('/orders/{order}', [App\Http\Controllers\Admin\OrderController::class, 'update'])->name('orders.update');
+    Route::post('/orders/{order}/check-payment', [App\Http\Controllers\Admin\OrderController::class, 'checkPayment'])->name('orders.check-payment');
 });
 
 require __DIR__.'/auth.php';

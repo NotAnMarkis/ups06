@@ -1,9 +1,10 @@
 <x-admin-layout title="Заказы">
+    @php $labels = \App\Models\order::STATUS_LABELS; @endphp
     <form method="GET" class="flex gap-2 mb-4">
         <select name="status" class="field-input w-auto">
             <option value="">Все статусы</option>
             @foreach(['WaitPay','Prepair','ReadyForTake','ReadyForDelivery','InDelivery','Completed','Canceled'] as $s)
-                <option value="<?php echo e($s); ?>" @selected(request('status') === $s)><?php echo e($s); ?></option>
+                <option value="<?php echo e($s); ?>" @selected(request('status') === $s)><?php echo e($labels[$s] ?? $s); ?></option>
             @endforeach
         </select>
         <button class="btn-ghost">Фильтр</button>
@@ -30,7 +31,7 @@
                     <td class="px-4 py-3"><?php echo e($o->createdAt?->format('d.m.Y H:i')); ?></td>
                     <td class="px-4 py-3"><?php echo e(number_format($o->total, 2, '.', ' ')); ?> ₽</td>
                     <td class="px-4 py-3"><?php echo e($o->takeVariant === 'delivery' ? 'Доставка' : 'Самовывоз'); ?></td>
-                    <td class="px-4 py-3"><span class="badge bg-ink-100"><?php echo e($o->status); ?></span></td>
+                    <td class="px-4 py-3"><span class="badge bg-ink-100"><?php echo e($labels[$o->status] ?? $o->status); ?></span></td>
                     <td class="px-4 py-3">
                         <a href="<?php echo e(route('admin.orders.show', $o)); ?>" class="btn-ghost px-3 py-1 text-sm">Открыть</a>
                     </td>
