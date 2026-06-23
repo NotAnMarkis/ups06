@@ -74,9 +74,11 @@ class YooKassaService
         $info = $this->getPaymentInfo($order->payment->yookassaPaymentID);
         $status = $info->getStatus();
 
-        $order->payment->update(['status' => $status]);
+        if ($status === 'succeded') {
+            $order->payment->update(['status' => 'completed']);
+        }
 
-        if ($status === 'succeeded' && $order->status === 'WaitPay') {
+        if ($status === 'completed' && $order->status === 'WaitPay') {
             $order->update(['status' => 'Prepair']);
         }
 
