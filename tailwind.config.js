@@ -14,7 +14,7 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Inter', ...defaultTheme.fontFamily.sans],
+                sans: ['Tahoma', 'Verdana', 'Geneva', ...defaultTheme.fontFamily.sans],
             },
             colors: {
                 brand: {
@@ -28,15 +28,15 @@ export default {
                     500: '#6B7177',
                     300: '#EEF1F3',
                     100: '#E1E4E8',
-                    50: '#F7F8FA',
+                    50: '#ECEAE0',
                 },
             },
             boxShadow: {
-                card: '0 1px 2px rgba(15, 20, 25, .06), 0 1px 3px rgba(15, 20, 25, .04)',
-                cardHover: '0 4px 16px rgba(15, 20, 25, .10)',
+                card: '3px 3px 0 0 #0F1419',
+                cardHover: '6px 6px 0 0 #0F1419',
             },
             borderRadius: {
-                xl2: '14px',
+                xl2: '0px',
             },
         },
     },
