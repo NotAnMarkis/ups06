@@ -32,7 +32,7 @@
                         </td>
                         <td class="px-4 py-3"><?php echo e($o->user?->surname); ?> <?php echo e($o->user?->name); ?></td>
                         <td class="px-4 py-3"><?php echo e(number_format($o->total, 2, '.', ' ')); ?> ₽</td>
-                        <td class="px-4 py-3"><span class="badge bg-ink-100"><?php echo e($o->status); ?></span></td>
+                        <td class="px-4 py-3"><span class="badge bg-ink-100"><?php echo e($o->statusLabel()); ?></span></td>
                     </tr>
                 @endforeach
                 </tbody>
