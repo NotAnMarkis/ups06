@@ -23,7 +23,7 @@
 
         <datalist id="attr-suggestions">
             <template x-for="a in all" :key="a.id">
-                <option :value="a.name"></option>
+                <option :value="a.identifier"></option>
             </template>
         </datalist>
 
@@ -45,7 +45,7 @@
                                        :name="'attributes['+i+'][identifier]'"
                                        x-model="row.identifier"
                                        x-on:input="onIdentifier(row)"
-                                       placeholder="напр. Оперативная память">
+                                       placeholder="напр. ram, color">
                                 <input type="hidden" :name="'attributes['+i+'][existingID]'" :value="row.existingID">
                                 <p class="text-xs text-ink-500 mt-1" x-show="row.locked">
                                     Существующий атрибут №<span x-text="row.existingID"></span>
@@ -57,7 +57,7 @@
                                        x-model="row.name"
                                        :readonly="row.locked"
                                        :class="row.locked ? 'opacity-60' : ''"
-                                       placeholder="Название">
+                                       placeholder="напр. Оперативная память">
                             </td>
                             <td class="px-3 py-2 align-top">
                                 <select class="field-input"
@@ -66,6 +66,7 @@
                                         :disabled="row.locked"
                                         :class="row.locked ? 'opacity-60' : ''">
                                     <option value="">— выберите тип —</option>
+                                    <option value="string">Строка</option>
                                     <option value="number">Число</option>
                                     <option value="float">Дробное число</option>
                                     <option value="boolean">Булевое значение</option>
@@ -117,7 +118,7 @@ function categoryForm(data) {
         },
         onIdentifier: function (row) {
             var key = (row.identifier || '').trim().toLowerCase();
-            var match = this.all.find(function (a) { return (a.name || '').toLowerCase() === key; });
+            var match = this.all.find(function (a) { return (a.identifier || '').toLowerCase() === key; });
             if (match) {
                 row.existingID = match.id;
                 row.name = match.name;

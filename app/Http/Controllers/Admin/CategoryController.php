@@ -50,10 +50,11 @@ class CategoryController extends Controller
     private function attributesForJs() {
         return attributes::orderBy('name')->get()->map(function ($a) {
             return [
-                'id'       => $a->attributeID,
-                'name'     => $a->name,
-                'baseType' => $a->baseType(),
-                'list'     => implode(', ', $a->options()),
+                'id'         => $a->attributeID,
+                'identifier' => $a->identifier,
+                'name'       => $a->name,
+                'baseType'   => $a->baseType(),
+                'list'       => implode(', ', $a->options()),
             ];
         })->values();
     }
@@ -65,7 +66,7 @@ class CategoryController extends Controller
                 return null;
             }
             return [
-                'identifier' => $a->name,
+                'identifier' => $a->identifier,
                 'existingID' => $a->attributeID,
                 'name'       => $a->name,
                 'type'       => $a->baseType(),
@@ -78,12 +79,13 @@ class CategoryController extends Controller
         $attributeIDs = [];
 
         foreach ($rows as $row) {
-            $name     = trim((string) ($row['name'] ?? ''));
-            $existing = trim((string) ($row['existingID'] ?? ''));
-            $type     = $row['type'] ?? null;
-            $list     = $row['list'] ?? null;
+            $identifier = trim((string) ($row['identifier'] ?? ''));
+            $name       = trim((string) ($row['name'] ?? ''));
+            $existing   = trim((string) ($row['existingID'] ?? ''));
+            $type       = $row['type'] ?? null;
+            $list       = $row['list'] ?? null;
 
-            if ($name === '' && $existing === '') {
+            if ($identifier === '' && $name === '' && $existing === '') {
                 continue;
             }
 
@@ -95,14 +97,18 @@ class CategoryController extends Controller
                 }
             }
 
-            $attr = attributes::whereRaw('LOWER(name) = ?', [mb_strtolower($name)])->first();
+            if ($identifier === '') { $identifier = $name; }
+            if ($name === '') { $name = $identifier; }
+
+            $attr = attributes::whereRaw('LOWER(identifier) = ?', [mb_strtolower($identifier)])->first();
             if (!$attr) {
-                if (!in_array($type, ['number', 'float', 'boolean', 'list'], true)) {
+                if (!in_array($type, ['string', 'number', 'float', 'boolean', 'list'], true)) {
                     continue;
                 }
                 $attr = attributes::create([
-                    'name' => $name,
-                    'type' => attributes::encodeType($type, $list),
+                    'identifier' => $identifier,
+                    'name'       => $name,
+                    'type'       => attributes::encodeType($type, $list),
                 ]);
             }
             $attributeIDs[] = (int) $attr->attributeID;
