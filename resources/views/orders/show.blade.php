@@ -1,5 +1,7 @@
 <x-app-layout>
-    <div class="container-x max-w-4xl">
+    <div class="container-x max-w-4xl"
+         x-data="orderStatus({ url: '<?php echo e(route('orders.status', $order)); ?>', current: '<?php echo e($order->status); ?>', terminal: <?php echo in_array($order->status, ['Completed', 'Canceled'], true) ? 'true' : 'false'; ?> })"
+         x-init="init()">
         <div class="flex items-center justify-between mb-6">
             <h1 class="text-2xl font-extrabold">Заказ #<?php echo e($order->orderID); ?></h1>
             <a href="<?php echo e(route('orders.index')); ?>" class="btn-ghost">← К списку</a>
@@ -72,10 +74,13 @@
                             <p class="text-ink-700">Если страница оплаты закрылась — продолжите по ссылке:</p>
                             <a href="<?php echo e($payUrl); ?>" class="btn-brand">Перейти к оплате</a>
                         @endif
-                        <form method="POST" action="<?php echo e(route('orders.check-payment', $order)); ?>">
-                            @csrf
-                            <button class="btn-ghost">Проверить платёж</button>
-                        </form>
+                        <div class="flex items-center gap-3">
+                            <button type="button" class="btn-ghost" x-on:click="poll()" x-bind:disabled="checking">
+                                <span x-show="!checking">Проверить платёж</span>
+                                <span x-show="checking" x-cloak>Проверяем…</span>
+                            </button>
+                            <span class="text-xs text-ink-500">Статус обновляется автоматически</span>
+                        </div>
                     </div>
                 @endif
             </div>

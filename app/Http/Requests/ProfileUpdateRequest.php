@@ -28,8 +28,15 @@ class ProfileUpdateRequest extends FormRequest
                 'max:100',
                 Rule::unique('user', 'email')->ignore($this->user()->getKey(), 'userID'),
             ],
-            'phone' => ['nullable', 'string', 'digits:12'],
+            'phone' => ['nullable', 'string', 'regex:/^[+]7[0-9]{10}$/'],
             'address' => ['nullable', 'string', 'max:150'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'phone.regex' => 'Телефон должен быть в формате +70000000000 (10 цифр после +7).',
         ];
     }
 }

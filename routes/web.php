@@ -30,6 +30,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+    Route::get('/orders/{order}/status', [OrderController::class, 'status'])->name('orders.status');
     Route::post('/orders/{order}/check-payment', [OrderController::class, 'checkPayment'])->name('orders.check-payment');
 });
 

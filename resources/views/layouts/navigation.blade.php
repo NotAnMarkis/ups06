@@ -2,8 +2,8 @@
     <div class="container-x">
         <div class="flex items-center h-16 gap-6">
             <a href="<?php echo e(route('catalog.index')); ?>" class="flex items-center gap-2">
-                <div class="w-9 h-9 rounded-xl2 bg-brand flex items-center justify-center text-white font-extrabold">U</div>
-                <span class="font-extrabold text-lg tracking-tight">UPS<span class="text-brand">06</span></span>
+                <div class="w-9 h-9 rounded-xl2 bg-brand flex items-center justify-center text-white font-extrabold">D</div>
+                <span class="font-extrabold text-lg tracking-tight">DD<span class="text-brand">N</span></span>
             </a>
 
             @if(!auth()->check() || auth()->user()->role !== 'admin')

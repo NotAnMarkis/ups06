@@ -12,8 +12,8 @@
 <div class="min-h-screen flex">
     <aside class="w-64 bg-ink-900 text-white flex flex-col">
         <div class="px-6 py-5 border-b border-ink-700 flex items-center gap-2">
-            <div class="w-8 h-8 rounded-xl2 bg-brand flex items-center justify-center font-extrabold">U</div>
-            <span class="font-extrabold">UPS<span class="text-brand">06</span> · admin</span>
+            <div class="w-8 h-8 rounded-xl2 bg-brand flex items-center justify-center font-extrabold">D</div>
+            <span class="font-extrabold">DD<span class="text-brand">N</span> · admin</span>
         </div>
         @php
             $links = [

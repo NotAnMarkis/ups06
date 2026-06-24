@@ -32,9 +32,12 @@
             <x-input-error class="mt-1 text-sm text-red-600" :messages="$errors->get('email')" />
         </div>
 
-        <div>
+        <div x-data="phoneField('<?php echo e(old('phone', $user->phone)); ?>')">
             <x-input-label for="phone" value="Телефон" />
-            <x-text-input id="phone" name="phone" type="tel" class="mt-1 block w-full" :value="old('phone', $user->phone)" autocomplete="tel" />
+            <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="12"
+                   placeholder="+70000000000" class="field-input mt-1 block w-full"
+                   x-model="value" x-on:input="normalize()" x-on:focus="ensurePrefix()" x-on:blur="blurClean()">
+            <p class="mt-1 text-xs text-ink-500">Формат: +7 и 10 цифр</p>
             <x-input-error class="mt-1 text-sm text-red-600" :messages="$errors->get('phone')" />
         </div>
 

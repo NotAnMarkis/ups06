@@ -19,9 +19,12 @@
             <x-input-label for="patronymic" value="Отчество" />
             <x-text-input id="patronymic" name="patronymic" :value="old('patronymic')" />
         </div>
-        <div>
+        <div x-data="phoneField('<?php echo e(old('phone')); ?>')">
             <x-input-label for="phone" value="Телефон" />
-            <x-text-input id="phone" name="phone" type="tel" :value="old('phone')" />
+            <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="12"
+                   placeholder="+70000000000" class="field-input"
+                   x-model="value" x-on:input="normalize()" x-on:focus="ensurePrefix()" x-on:blur="blurClean()">
+            <p class="mt-1 text-xs text-ink-500">Формат: +7 и 10 цифр</p>
             <x-input-error :messages="$errors->get('phone')" class="mt-1 text-sm text-red-600" />
         </div>
         <div>

@@ -35,6 +35,24 @@ class OrderController extends Controller
         return view('orders.show', compact('order', 'payUrl'));
     }
 
+    public function status(order $order) {
+        abort_unless($order->userID === auth()->id(), 403);
+
+        if ($order->status === 'WaitPay' && $order->payment) {
+            try {
+                app(YooKassaService::class)->refreshOrderPaymentStatus($order);
+                $order->refresh();
+            } catch (\Throwable $e) {
+                // ignore and report current status
+            }
+        }
+
+        return response()->json([
+            'status' => $order->status,
+            'label'  => $order->statusLabel(),
+        ]);
+    }
+
     public function checkPayment(order $order) {
         abort_unless($order->userID === auth()->id(), 403);
         try {

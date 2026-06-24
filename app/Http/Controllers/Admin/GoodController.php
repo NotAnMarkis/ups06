@@ -25,8 +25,21 @@ class GoodController extends Controller
             });
         }
 
+        if ($request->filled('category')) {
+            $query->where('categoryID', $request->category);
+        }
+
+        if ($request->filled('manufacture')) {
+            $query->where('manufactureID', $request->manufacture);
+        }
+
         $goods = $query->orderByDesc('createdAt')->paginate(20)->withQueryString();
-        return view('admin.goods.index', compact('goods'));
+
+        return view('admin.goods.index', [
+            'goods'        => $goods,
+            'categories'   => category::orderBy('name')->get(),
+            'manufactures' => manufacture::orderBy('name')->get(),
+        ]);
     }
 
     public function create() {

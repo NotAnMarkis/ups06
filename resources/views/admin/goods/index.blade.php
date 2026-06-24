@@ -1,13 +1,28 @@
 <x-admin-layout title="Товары">
     @php($hasCategories = \App\Models\category::exists())
     @php($hasManufactures = \App\Models\manufacture::exists())
-    <div class="flex items-center justify-between mb-4">
-        <form method="GET" class="flex gap-2">
+    <div class="flex items-start justify-between gap-3 mb-4">
+        <form method="GET" class="flex flex-wrap gap-2">
             <input type="text" name="q" value="<?php echo e(request('q')); ?>" placeholder="Поиск..." class="field-input">
+            <select name="category" class="field-input w-auto">
+                <option value="">Все категории</option>
+                @foreach($categories as $c)
+                    <option value="<?php echo e($c->categoryID); ?>" @selected((string) request('category') === (string) $c->categoryID)><?php echo e($c->name); ?></option>
+                @endforeach
+            </select>
+            <select name="manufacture" class="field-input w-auto">
+                <option value="">Все производители</option>
+                @foreach($manufactures as $m)
+                    <option value="<?php echo e($m->manufactureID); ?>" @selected((string) request('manufacture') === (string) $m->manufactureID)><?php echo e($m->name); ?></option>
+                @endforeach
+            </select>
             <button class="btn-ghost">Найти</button>
+            @if(request()->hasAny(['q', 'category', 'manufacture']))
+                <a href="<?php echo e(route('admin.goods.index')); ?>" class="btn-ghost">Сбросить</a>
+            @endif
         </form>
         @if($hasCategories && $hasManufactures)
-            <a href="<?php echo e(route('admin.goods.create')); ?>" class="btn-brand">+ Новый товар</a>
+            <a href="<?php echo e(route('admin.goods.create')); ?>" class="btn-brand whitespace-nowrap">+ Новый товар</a>
         @elseif(!$hasCategories)
             <span class="text-sm text-red-600">Создание товара недоступно: нет ни одной категории</span>
         @else
@@ -30,7 +45,7 @@
             </tr>
             </thead>
             <tbody class="divide-y divide-ink-100">
-            @foreach($goods as $good)
+            @forelse($goods as $good)
                 <tr>
                     <td class="px-4 py-3"><?php echo e($good->goodID); ?></td>
                     <td class="px-4 py-3">
@@ -55,7 +70,11 @@
                         </form>
                     </td>
                 </tr>
-            @endforeach
+            @empty
+                <tr>
+                    <td colspan="8" class="px-4 py-6 text-center text-ink-500">Товары не найдены</td>
+                </tr>
+            @endforelse
             </tbody>
         </table>
     </div>
