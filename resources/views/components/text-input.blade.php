@@ -1,2 +1,3 @@
 @props(['disabled' => false])
-<input {{e($disabled ? 'disabled' : '')}} {{e($attributes->merge(['class' => 'field-input']))}}>
+
+<input @disabled($disabled) <?php echo $attributes->merge(['class' => 'field-input']); ?>>
