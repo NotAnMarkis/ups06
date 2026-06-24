@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\good;
 use App\Models\order;
 use App\Services\YooKassaService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class OrderController extends Controller
 {
@@ -29,8 +31,26 @@ class OrderController extends Controller
         $data = $request->validate([
             'status' => ['required', 'in:Canceled,WaitPay,Prepair,ReadyForTake,ReadyForDelivery,InDelivery,Completed'],
         ]);
-        $order->update($data);
-        return back()->with('ok', 'Статус обновлён');
+
+        $newStatus = $data['status'];
+        $wasCanceled = $order->status === 'Canceled';
+
+        DB::transaction(function () use ($order, $newStatus, $wasCanceled) {
+            // При отмене заказа возвращаем количество товаров на склад.
+            // Только если заказ не был отменён ранее — чтобы не вернуть дважды.
+            if ($newStatus === 'Canceled' && !$wasCanceled) {
+                $order->load('items');
+                foreach ($order->items as $item) {
+                    good::where('goodID', $item->goodID)->increment('quantity', $item->amount);
+                }
+            }
+
+            $order->update(['status' => $newStatus]);
+        });
+
+        return back()->with('ok', $newStatus === 'Canceled' && !$wasCanceled
+            ? 'Заказ отменён, товары возвращены на склад.'
+            : 'Статус обновлён');
     }
 
     public function checkPayment(order $order) {
