@@ -10,10 +10,6 @@
     </div>
 
     <div class="p-4 flex-1 flex flex-col gap-2">
-        @if($good->onSale)
-            <span class="badge-sale w-fit">Акция</span>
-        @endif
-
         <div class="text-xs text-ink-500"><?php echo e($good->manufacture?->name); ?></div>
         <h3 class="font-semibold leading-snug line-clamp-2 min-h-[2.5rem]">
             <?php echo e($good->name); ?>

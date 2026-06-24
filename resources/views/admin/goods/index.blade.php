@@ -40,7 +40,7 @@
                     </td>
                     <td class="px-4 py-3 font-medium">
                         <?php echo e($good->name); ?>
-                        @if($good->onSale)<span class="badge-sale ml-1">акция</span>@endif
+                        @unless($good->onSale)<span class="badge-bad ml-1">не продаётся</span>@endunless
                     </td>
                     <td class="px-4 py-3"><?php echo e($good->category?->name); ?></td>
                     <td class="px-4 py-3"><?php echo e($good->manufacture?->name); ?></td>

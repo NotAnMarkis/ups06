@@ -34,12 +34,7 @@
                 <h1 class="text-3xl font-extrabold mb-4"><?php echo e($good->name); ?></h1>
 
                 <div class="card p-6">
-                    <div class="flex items-center gap-3 mb-2">
-                        <div class="price text-4xl"><?php echo e(number_format($good->price, 0, '.', ' ')); ?> ₽</div>
-                        @if($good->onSale)
-                            <span class="badge-sale">Акция</span>
-                        @endif
-                    </div>
+                    <div class="price text-4xl mb-2"><?php echo e(number_format($good->price, 0, '.', ' ')); ?> ₽</div>
 
                     <div class="text-sm mb-4">
                         @if($good->quantity > 0)

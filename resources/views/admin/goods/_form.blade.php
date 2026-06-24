@@ -49,8 +49,8 @@
                     <input type="number" name="quantity" value="<?php echo e(old('quantity', $good->quantity ?? '')); ?>" class="field-input" required>
                 </div>
                 <label class="flex items-end gap-2 pb-2">
-                    <input type="checkbox" name="onSale" value="1" @checked(old('onSale', $good->onSale ?? false)) class="rounded text-brand focus:ring-brand">
-                    <span>Акция</span>
+                    <input type="checkbox" name="onSale" value="1" @checked(old('onSale', $good->onSale ?? false)) class="border-2 border-ink-900 text-brand focus:ring-0">
+                    <span>В продаже</span>
                 </label>
             </div>
         </div>

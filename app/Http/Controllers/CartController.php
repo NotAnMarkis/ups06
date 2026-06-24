@@ -17,7 +17,7 @@ class CartController extends Controller
 
     public function store(AddToCartRequest $request) {
         $good = good::findOrFail($request->goodID);
-        abort_unless($good->quantity > 0, 404);
+        abort_unless($good->onSale && $good->quantity > 0, 404);
 
         $userID = auth()->id();
         $existing = cart::where('userID', $userID)->where('goodID', $good->goodID)->first();
