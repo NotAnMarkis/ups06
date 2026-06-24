@@ -1,7 +1,7 @@
 <x-admin-layout title="Производители">
     <div class="flex items-center justify-between mb-4">
-        <div class="text-ink-500">Всего: <?php echo e($manufactures->total()); ?></div>
-        <a href="<?php echo e(route('admin.manufactures.create')); ?>" class="btn-brand">+ Новый производитель</a>
+        <div class="text-ink-500">Всего: {{e($manufactures->total())}}</div>
+        <a href="{{e(route('admin.manufactures.create'))}}" class="btn-brand">+ Новый производитель</a>
     </div>
 
     <div class="card overflow-hidden">
@@ -12,11 +12,11 @@
             <tbody class="divide-y divide-ink-100">
             @foreach($manufactures as $man)
                 <tr>
-                    <td class="px-4 py-3"><?php echo e($man->manufactureID); ?></td>
-                    <td class="px-4 py-3 font-medium"><?php echo e($man->name); ?></td>
+                    <td class="px-4 py-3">{{e($man->manufactureID)}}</td>
+                    <td class="px-4 py-3 font-medium">{{e($man->name)}}</td>
                     <td class="px-4 py-3 flex gap-2">
-                        <a href="<?php echo e(route('admin.manufactures.edit', $man->manufactureID)); ?>" class="btn-ghost px-3 py-1 text-sm">Изм.</a>
-                        <form method="POST" action="<?php echo e(route('admin.manufactures.destroy', $man->manufactureID)); ?>"
+                        <a href="{{e(route('admin.manufactures.edit', $man->manufactureID))}}" class="btn-ghost px-3 py-1 text-sm">Изм.</a>
+                        <form method="POST" action="{{e(route('admin.manufactures.destroy', $man->manufactureID))}}"
                               onsubmit="return confirm('Удалить?')">
                             @csrf @method('DELETE')
                             <button class="btn-danger px-3 py-1 text-sm">Удал.</button>
@@ -28,5 +28,5 @@
         </table>
     </div>
 
-    <div class="mt-4"><?php echo $manufactures->links(); ?></div>
+    <div class="mt-4">{{$manufactures->links()}}</div>
 </x-admin-layout>

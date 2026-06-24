@@ -74,7 +74,7 @@ class YooKassaService
         $info = $this->getPaymentInfo($order->payment->yookassaPaymentID);
         $status = $info->getStatus();
 
-        if ($status === 'succeded') {
+        if ($status === 'succeeded') {
             $order->payment->update(['status' => 'completed']);
         }
 

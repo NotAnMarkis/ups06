@@ -17,20 +17,20 @@
                             default                              => 'badge',
                         };
                     @endphp
-                    <a href="<?php echo e(route('orders.show', $order->orderID)); ?>"
+                    <a href="{{e(route('orders.show', $order->orderID))}}"
                        class="card card-hover p-4 flex items-center gap-4">
                         <div class="w-12 h-12 rounded-xl2 bg-brand-soft text-brand flex items-center justify-center font-extrabold">
-                            #<?php echo e($order->orderID); ?>
+                            #{{e($order->orderID)}}
                         </div>
                         <div class="flex-1">
-                            <div class="font-semibold">Заказ от <?php echo e($order->createdAt->format('d.m.Y H:i')); ?></div>
-                            <div class="text-sm text-ink-500"><?php echo e($order->items->count()); ?> поз. · <?php echo e(number_format($order->total, 2, '.', ' ')); ?> ₽</div>
+                            <div class="font-semibold">Заказ от {{e($order->createdAt->format('d.m.Y H:i'))}}</div>
+                            <div class="text-sm text-ink-500">{{e($order->items->count())}} поз. · {{e(number_format($order->total, 2, '.', ' '))}} ₽</div>
                         </div>
-                        <span class="<?php echo e($statusClass); ?>"><?php echo e($labels[$order->status] ?? $order->status); ?></span>
+                        <span class="{{e($statusClass)}}">{{e($labels[$order->status] ?? $order->status)}}</span>
                     </a>
                 @endforeach
             </div>
-            <div class="mt-6"><?php echo $orders->links(); ?></div>
+            <div class="mt-6">{{$orders->links()}}</div>
         @endif
     </div>
 </x-app-layout>

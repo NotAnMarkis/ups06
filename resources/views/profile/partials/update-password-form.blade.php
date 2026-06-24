@@ -4,7 +4,7 @@
         <p class="mt-1 text-sm text-ink-500">Используйте надёжный пароль, который вы не применяете на других сайтах.</p>
     </header>
 
-    <form method="post" action="<?php echo e(route('password.update')); ?>" class="mt-6 space-y-4">
+    <form method="post" action="{{e(route('password.update'))}}" class="mt-6 space-y-4">
         @csrf
         @method('put')
 

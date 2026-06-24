@@ -4,7 +4,7 @@
         <select name="status" class="field-input w-auto">
             <option value="">Все статусы</option>
             @foreach(['WaitPay','Prepair','ReadyForTake','ReadyForDelivery','InDelivery','Completed','Canceled'] as $s)
-                <option value="<?php echo e($s); ?>" @selected(request('status') === $s)><?php echo e($labels[$s] ?? $s); ?></option>
+                <option value="{{e($s)}}" @selected(request('status') === $s)>{{e($labels[$s] ?? $s)}}</option>
             @endforeach
         </select>
         <button class="btn-ghost">Фильтр</button>
@@ -26,19 +26,19 @@
             <tbody class="divide-y divide-ink-100">
             @foreach($orders as $o)
                 <tr>
-                    <td class="px-4 py-3 font-semibold">#<?php echo e($o->orderID); ?></td>
-                    <td class="px-4 py-3"><?php echo e($o->user?->surname); ?> <?php echo e($o->user?->name); ?></td>
-                    <td class="px-4 py-3"><?php echo e($o->createdAt?->format('d.m.Y H:i')); ?></td>
-                    <td class="px-4 py-3"><?php echo e(number_format($o->total, 2, '.', ' ')); ?> ₽</td>
-                    <td class="px-4 py-3"><?php echo e($o->takeVariant === 'delivery' ? 'Доставка' : 'Самовывоз'); ?></td>
-                    <td class="px-4 py-3"><span class="badge bg-ink-100"><?php echo e($labels[$o->status] ?? $o->status); ?></span></td>
+                    <td class="px-4 py-3 font-semibold">#{{e($o->orderID)}}</td>
+                    <td class="px-4 py-3">{{e($o->user?->surname)}} {{e($o->user?->name)}}</td>
+                    <td class="px-4 py-3">{{e($o->createdAt?->format('d.m.Y H:i'))}}</td>
+                    <td class="px-4 py-3">{{e(number_format($o->total, 2, '.', ' '))}} ₽</td>
+                    <td class="px-4 py-3">{{e($o->takeVariant === 'delivery' ? 'Доставка' : 'Самовывоз')}}</td>
+                    <td class="px-4 py-3"><span class="badge bg-ink-100">{{e($labels[$o->status] ?? $o->status)}}</span></td>
                     <td class="px-4 py-3">
-                        <a href="<?php echo e(route('admin.orders.show', $o)); ?>" class="btn-ghost px-3 py-1 text-sm">Открыть</a>
+                        <a href="{{e(route('admin.orders.show', $o))}}" class="btn-ghost px-3 py-1 text-sm">Открыть</a>
                     </td>
                 </tr>
             @endforeach
             </tbody>
         </table>
     </div>
-    <div class="mt-4"><?php echo $orders->links(); ?></div>
+    <div class="mt-4">{{$orders->links()}}</div>
 </x-admin-layout>

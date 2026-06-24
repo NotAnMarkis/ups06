@@ -10,9 +10,9 @@
     @endphp
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
         @foreach($cards as [$label, $value, $route])
-            <a href="<?php echo e(route($route)); ?>" class="card card-hover p-5">
-                <div class="text-sm text-ink-500"><?php echo e($label); ?></div>
-                <div class="text-3xl font-extrabold mt-2"><?php echo e($value); ?></div>
+            <a href="{{e(route($route))}}" class="card card-hover p-5">
+                <div class="text-sm text-ink-500">{{e($label)}}</div>
+                <div class="text-3xl font-extrabold mt-2">{{e($value)}}</div>
             </a>
         @endforeach
     </div>
@@ -28,11 +28,11 @@
                 @foreach($latestOrders as $o)
                     <tr>
                         <td class="px-4 py-3">
-                            <a href="<?php echo e(route('admin.orders.show', $o)); ?>" class="text-brand font-semibold">#<?php echo e($o->orderID); ?></a>
+                            <a href="{{e(route('admin.orders.show', $o))}}" class="text-brand font-semibold">#{{e($o->orderID)}}</a>
                         </td>
-                        <td class="px-4 py-3"><?php echo e($o->user?->surname); ?> <?php echo e($o->user?->name); ?></td>
-                        <td class="px-4 py-3"><?php echo e(number_format($o->total, 2, '.', ' ')); ?> ₽</td>
-                        <td class="px-4 py-3"><span class="badge bg-ink-100"><?php echo e($o->statusLabel()); ?></span></td>
+                        <td class="px-4 py-3">{{e($o->user?->surname)}} {{e($o->user?->name)}}</td>
+                        <td class="px-4 py-3">{{e(number_format($o->total, 2, '.', ' '))}} ₽</td>
+                        <td class="px-4 py-3"><span class="badge bg-ink-100">{{e($o->statusLabel())}}</span></td>
                     </tr>
                 @endforeach
                 </tbody>

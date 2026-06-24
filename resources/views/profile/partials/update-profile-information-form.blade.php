@@ -4,7 +4,7 @@
         <p class="mt-1 text-sm text-ink-500">Обновите ФИО, контактные данные и адрес вашего аккаунта.</p>
     </header>
 
-    <form method="post" action="<?php echo e(route('profile.update')); ?>" class="mt-6 space-y-4">
+    <form method="post" action="{{e(route('profile.update'))}}" class="mt-6 space-y-4">
         @csrf
         @method('patch')
 
@@ -32,7 +32,7 @@
             <x-input-error class="mt-1 text-sm text-red-600" :messages="$errors->get('email')" />
         </div>
 
-        <div x-data="phoneField('<?php echo e(old('phone', $user->phone)); ?>')">
+        <div x-data="phoneField('{{e(old('phone', $user->phone))}}')">
             <x-input-label for="phone" value="Телефон" />
             <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="12"
                    placeholder="+70000000000" class="field-input mt-1 block w-full"
