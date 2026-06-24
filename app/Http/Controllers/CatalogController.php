@@ -36,8 +36,8 @@ class CatalogController extends Controller
             $query->where('price', '<=', (float) $request->price_to);
         }
 
-        if ($request->boolean('on_sale')) {
-            $query->where('onSale', true);
+        if ($request->boolean('in_stock')) {
+            $query->where('quantity', '>', 0);
         }
 
         $sort = $request->input('sort', 'newest');

@@ -15,13 +15,8 @@
             <?php echo e($good->name); ?>
         </h3>
 
-        <div class="mt-auto flex items-end justify-between pt-2">
+        <div class="mt-auto pt-2">
             <div class="price"><?php echo e(number_format($good->price, 0, '.', ' ')); ?> ₽</div>
-            @if($good->quantity > 0)
-                <span class="badge-ok">В наличии</span>
-            @else
-                <span class="badge-bad">Нет</span>
-            @endif
         </div>
     </div>
 

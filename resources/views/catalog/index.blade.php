@@ -41,9 +41,9 @@
                             </div>
                         </div>
                         <label class="flex items-center gap-2">
-                            <input type="checkbox" name="on_sale" value="1" @checked(request('on_sale'))
-                            class="rounded text-brand focus:ring-brand">
-                            <span class="text-sm">Только со скидкой</span>
+                            <input type="checkbox" name="in_stock" value="1" @checked(request('in_stock'))
+                            class="border-2 border-ink-900 text-brand focus:ring-0">
+                            <span class="text-sm">В наличии</span>
                         </label>
                         <button class="btn-brand w-full">Применить</button>
                         <a href="<?php echo e(route('catalog.index')); ?>" class="btn-ghost w-full">Сбросить</a>
