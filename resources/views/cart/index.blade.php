@@ -2,6 +2,8 @@
     <div class="container-x">
         <h1 class="text-2xl font-extrabold mb-6">Корзина</h1>
 
+        @php $reduced = session('reducedGoods', []); @endphp
+
         @if($items->isEmpty())
             <div class="card p-12 text-center text-ink-500">
                 Корзина пуста. <a href="<?php echo e(route('catalog.index')); ?>" class="text-brand font-semibold">Перейти в каталог</a>
@@ -10,7 +12,7 @@
             <div class="grid grid-cols-12 gap-6">
                 <div class="col-span-12 lg:col-span-8 space-y-3">
                     @foreach($items as $item)
-                        <div class="card p-4 flex items-center gap-4">
+                        <div class="card p-4 flex items-center gap-4 <?php echo e(in_array($item->goodID, $reduced) ? 'bg-amber-50 border-amber-400' : ''); ?>">
                             <a href="<?php echo e(route('catalog.show', $item->good->goodID)); ?>"
                                class="w-24 h-24 rounded-xl2 bg-ink-50 flex items-center justify-center overflow-hidden shrink-0">
                                 @if($item->good->mainImage)
@@ -22,6 +24,9 @@
                                     <?php echo e($item->good->name); ?>
                                 </a>
                                 <div class="text-sm text-ink-500 mt-1"><?php echo e(number_format($item->good->price, 0, '.', ' ')); ?> ₽ × <?php echo e($item->amount); ?></div>
+                                @if(in_array($item->goodID, $reduced))
+                                    <div class="text-xs font-semibold text-amber-700 mt-1">Количество изменено — в наличии осталось <?php echo e($item->good->quantity); ?> шт.</div>
+                                @endif
                             </div>
 
                             <form method="POST" action="<?php echo e(route('cart.update', $item->goodID)); ?>" class="flex items-center gap-1">

@@ -13,7 +13,16 @@ class attributes extends Model
     protected $keyType = 'int';
     public $timestamps = false;
 
-    protected $fillable = ['name', 'type'];
+    protected $fillable = ['identifier', 'name', 'type'];
+
+    /** Базовые типы атрибутов и их отображаемые названия. */
+    public const BASE_TYPES = [
+        'string'  => 'Строка',
+        'number'  => 'Целое число',
+        'float'   => 'Число',
+        'boolean' => 'Да/Нет',
+        'list'    => 'Список',
+    ];
 
     public function attributesSets() {
         return $this->HasMany(attributeSets::class, 'attributeID', 'attributeID');

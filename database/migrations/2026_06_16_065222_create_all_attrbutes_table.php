@@ -13,8 +13,11 @@ return new class extends Migration
     {
         Schema::create('allAttributes', function (Blueprint $table) {
             $table->id('attributeID');
-            $table->string('identifier');
+            // Идентификатор для поиска/обозначения значения атрибута (не первичный ключ)
+            $table->string('identifier', 50)->unique();
+            // Отображаемое название атрибута
             $table->string('name', 50);
+            // Тип атрибута: string, number, float, boolean или list:знач1,знач2,...
             $table->string('type', 255);
             $table->timestamp('createdAt')->default(DB::raw('CURRENT_TIMESTAMP'));
             $table->timestamp('updatedAt')->default(DB::raw('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'));

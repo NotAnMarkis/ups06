@@ -153,7 +153,7 @@ class GoodController extends Controller
                 }
 
                 if ($base === 'number') {
-                    if (!preg_match('/^-?\\d+$/', $raw)) {
+                    if (!preg_match('/^-?[0-9]+$/', $raw)) {
                         $errors["attrs.$key"] = 'Атрибут «' . $a->name . '» должен быть целым числом.';
                         continue;
                     }
@@ -172,6 +172,11 @@ class GoodController extends Controller
                 } elseif ($base === 'list') {
                     if (!in_array($raw, $a->options(), true)) {
                         $errors["attrs.$key"] = 'Атрибут «' . $a->name . '» — выберите значение из списка.';
+                        continue;
+                    }
+                } elseif ($base === 'string') {
+                    if (mb_strlen($raw) > 100) {
+                        $errors["attrs.$key"] = 'Атрибут «' . $a->name . '» — не более 100 символов.';
                         continue;
                     }
                 }

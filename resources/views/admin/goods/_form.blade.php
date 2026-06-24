@@ -76,6 +76,9 @@
             <template x-for="a in attrs()" :key="a.id">
                 <div>
                     <label class="field-label" x-text="a.name"></label>
+                    <template x-if="a.baseType === 'string'">
+                        <input type="text" maxlength="100" class="field-input" :name="'attrs['+a.id+']'" :value="(values[a.id] !== undefined ? values[a.id] : '')" required>
+                    </template>
                     <template x-if="a.baseType === 'number'">
                         <input type="number" step="1" class="field-input" :name="'attrs['+a.id+']'" :value="(values[a.id] !== undefined ? values[a.id] : '')" required>
                     </template>

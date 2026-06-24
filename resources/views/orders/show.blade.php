@@ -9,6 +9,7 @@
             $labels = \App\Models\order::STATUS_LABELS;
             $flow = $order->stageFlow();
             $currentIndex = array_search($order->status, $flow, true);
+            $isCompleted = $order->status === 'Completed';
         @endphp
 
         @if($order->status === 'Canceled')
@@ -20,7 +21,7 @@
                         @php
                             if ($currentIndex === false) { $state = 'future'; }
                             elseif ($i < $currentIndex) { $state = 'done'; }
-                            elseif ($i === $currentIndex) { $state = 'current'; }
+                            elseif ($i === $currentIndex) { $state = $isCompleted ? 'done' : 'current'; }
                             else { $state = 'future'; }
 
                             $circle = match($state) {

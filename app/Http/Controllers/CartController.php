@@ -35,9 +35,13 @@ class CartController extends Controller
     public function update(Request $request, int $goodID) {
         $data = $request->validate(['amount' => ['required', 'integer', 'min:1']]);
         $good = good::findOrFail($goodID);
-        $updated = cart::where('userID', auth()->id())->where('goodID', $goodID)
+
+        $exists = cart::where('userID', auth()->id())->where('goodID', $goodID)->exists();
+        abort_unless($exists, 404);
+
+        cart::where('userID', auth()->id())->where('goodID', $goodID)
             ->update(['amount' => min($data['amount'], $good->quantity)]);
-        abort_if($updated === 0, 404);
+
         return back();
     }
 

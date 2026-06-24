@@ -16,7 +16,7 @@
             <x-input-error :messages="$errors->get('password')" class="mt-1 text-sm text-red-600" />
         </div>
         <label class="flex items-center gap-2 text-sm">
-            <input type="checkbox" name="remember" class="rounded text-brand focus:ring-brand">
+            <input type="checkbox" name="remember" class="border-2 border-ink-900 text-brand focus:ring-0">
             Запомнить меня
         </label>
         <x-primary-button class="w-full">Войти</x-primary-button>
