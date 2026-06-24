@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GoodController;
 use App\Http\Controllers\Admin\ManufactureController;
 use App\Http\Controllers\CartController;
@@ -37,7 +38,7 @@ Route::middleware('auth')->group(function () {
 Route::post('/webhooks/yookassa', [YookassaWebhookController::class, 'handle']);
 
 Route::prefix('admin')->middleware(['auth', 'admin'])->name('admin.')->group(function () {
-    Route::get('/', fn() => view('admin.dashboard'))->name('dashboard');
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('categories', CategoryController::class)->except(['show']);
     Route::resource('manufactures', ManufactureController::class)->except(['show']);
