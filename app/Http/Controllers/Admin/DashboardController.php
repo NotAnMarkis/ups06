@@ -61,10 +61,6 @@ class DashboardController extends Controller
         return view('admin.dashboard', compact('orderCards', 'revenue', 'topGoods'));
     }
 
-    /**
-     * Выручка по оплаченным заказам (без ожидающих оплаты и отменённых)
-     * за период, отсчитанный по дате создания заказа.
-     */
     private function revenue($from, $to = null): float {
         $q = DB::table('goodsInOrder as gio')
             ->join('orders as o', 'o.orderID', '=', 'gio.orderID')

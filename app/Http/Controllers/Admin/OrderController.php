@@ -36,8 +36,6 @@ class OrderController extends Controller
         $wasCanceled = $order->status === 'Canceled';
 
         DB::transaction(function () use ($order, $newStatus, $wasCanceled) {
-            // При отмене заказа возвращаем количество товаров на склад.
-            // Только если заказ не был отменён ранее — чтобы не вернуть дважды.
             if ($newStatus === 'Canceled' && !$wasCanceled) {
                 $order->load('items');
                 foreach ($order->items as $item) {
