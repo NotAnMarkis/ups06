@@ -64,7 +64,7 @@ class YooKassaService
 
     /**
      * Синхронизирует статус платежа из ЮKassa. Если оплачено и заказ ещё ждёт
-     * оплаты — переводит заказ в статус Prepair. Возвращает статус платежа.
+     * оплаты — переводит заказ в статус Prepair. Возвращает статус платежа из ЮKassa.
      */
     public function refreshOrderPaymentStatus(order $order): ?string {
         if (!$order->payment) {
@@ -76,10 +76,12 @@ class YooKassaService
 
         if ($status === 'succeeded') {
             $order->payment->update(['status' => 'completed']);
-        }
 
-        if ($status === 'completed' && $order->status === 'WaitPay') {
-            $order->update(['status' => 'Prepair']);
+            if ($order->status === 'WaitPay') {
+                $order->update(['status' => 'Prepair']);
+            }
+        } elseif ($status === 'canceled') {
+            $order->payment->update(['status' => 'canceled']);
         }
 
         return $status;
