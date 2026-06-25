@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 #[Table(name: 'allAttributes', key: 'attributeID')]
 class attributes extends Model
 {
-    protected $primaryKey = 'attributeID';
     public $incrementing = true;
     protected $keyType = 'int';
     public $timestamps = false;
