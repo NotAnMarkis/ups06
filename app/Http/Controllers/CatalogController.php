@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 class CatalogController extends Controller
 {
     public function index(Request $request) {
-        $query = good::query();
+        $query = good::query()->where('onSale', true);
 
         if ($request->filled('category')) {
             $query->where('categoryID', $request->category);
@@ -67,7 +67,9 @@ class CatalogController extends Controller
     }
 
     public function show($id) {
-        $good = good::with(['category', 'manufacture', 'goodAttributes.attribute'])->findOrFail($id);
+        $good = good::with(['category', 'manufacture', 'goodAttributes.attribute'])
+            ->where('onSale', true)
+            ->findOrFail($id);
         return view('catalog.show', compact('good'));
     }
 }

@@ -15,7 +15,7 @@ use Illuminate\Validation\ValidationException;
 class GoodController extends Controller
 {
     public function index(Request $request) {
-        $query = good::with('category', 'manufacture');
+        $query = good::with('category', 'manufacture')->withCount('ordersitem');
 
         if ($request->filled('q')) {
             $term = '%' . $request->q . '%';
@@ -120,8 +120,13 @@ class GoodController extends Controller
     }
 
     public function destroy(good $good) {
+        if ($good->ordersitem()->exists()) {
+            $good->update(['onSale' => false]);
+            return back()->with('ok', 'Товар уже был в заказах, поэтому удалить его нельзя. С товара снята пометка «На продаже».');
+        }
+
         $good->delete();
-        return back()->with('ok', 'Удалено');
+        return back()->with('ok', 'Товар удалён');
     }
 
     private function attributeMap(): array {
