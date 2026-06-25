@@ -8,11 +8,11 @@
         'rows' => array_values($initialRows),
     ];
 ?>
-<div class="space-y-6" x-data="categoryForm({{htmlspecialchars(json_encode($catFormData), ENT_QUOTES)}})">
+<div class="space-y-6" x-data="categoryForm(@js($catFormData))">
     <div>
         <label class="field-label">Название</label>
-        <input type="text" name="name" value="{{e(old('name', $category->name ?? ''))}}" class="field-input" required>
-        @error('name') <div class="text-sm text-red-600 mt-1">{{e($message)}}</div> @enderror
+        <input type="text" name="name" value="<?php echo e(old('name', $category->name ?? '')); ?>" class="field-input" required>
+        @error('name') <div class="text-sm text-red-600 mt-1"><?php echo e($message); ?></div> @enderror
     </div>
 
     <div>
