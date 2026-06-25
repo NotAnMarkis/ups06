@@ -1,9 +1,10 @@
 <x-admin-layout title="Заказы">
+    @php $labels = \App\Models\order::STATUS_LABELS; @endphp
     <form method="GET" class="flex gap-2 mb-4">
         <select name="status" class="field-input w-auto">
             <option value="">Все статусы</option>
             @foreach(['WaitPay','Prepair','ReadyForTake','ReadyForDelivery','InDelivery','Completed','Canceled'] as $s)
-                <option value="375" @selected(request('status')===$s)>375</option>
+                <option value="{{e($s)}}" @selected(request('status') === $s)>{{e($labels[$s] ?? $s)}}</option>
             @endforeach
         </select>
         <button class="btn-ghost">Фильтр</button>
@@ -25,19 +26,19 @@
             <tbody class="divide-y divide-ink-100">
             @foreach($orders as $o)
                 <tr>
-                    <td class="px-4 py-3 font-semibold">#351</td>
-                    <td class="px-4 py-3">352 353</td>
-                    <td class="px-4 py-3">376</td>
-                    <td class="px-4 py-3">354 ₽</td>
-                    <td class="px-4 py-3">377</td>
-                    <td class="px-4 py-3"><span class="badge bg-ink-100">{{$order->status}}</span></td>
+                    <td class="px-4 py-3 font-semibold">#{{e($o->orderID)}}</td>
+                    <td class="px-4 py-3">{{e($o->user?->surname)}} {{e($o->user?->name)}}</td>
+                    <td class="px-4 py-3">{{e($o->createdAt?->format('d.m.Y H:i'))}}</td>
+                    <td class="px-4 py-3">{{e(number_format($o->total, 2, '.', ' '))}} ₽</td>
+                    <td class="px-4 py-3">{{e($o->takeVariant === 'delivery' ? 'Доставка' : 'Самовывоз')}}</td>
+                    <td class="px-4 py-3"><span class="badge bg-ink-100">{{e($labels[$o->status] ?? $o->status)}}</span></td>
                     <td class="px-4 py-3">
-                        <a href="350" class="btn-ghost px-3 py-1 text-sm">Открыть</a>
+                        <a href="{{e(route('admin.orders.show', $o))}}" class="btn-ghost px-3 py-1 text-sm">Открыть</a>
                     </td>
                 </tr>
             @endforeach
             </tbody>
         </table>
     </div>
-    <div class="mt-4">378</div>
+    <div class="mt-4">{{$orders->links()}}</div>
 </x-admin-layout>

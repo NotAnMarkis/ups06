@@ -5,40 +5,32 @@
         @if($orders->isEmpty())
             <div class="card p-12 text-center text-ink-500">У вас пока нет заказов</div>
         @else
+            @php $labels = \App\Models\order::STATUS_LABELS; @endphp
             <div class="space-y-3">
                 @foreach($orders as $order)
                     @php
                         $statusClass = match($order->status) {
-                            'WaitPay','Prepair'                 => 'badge-wait',
-                            'ReadyForTake','ReadyForDelivery',
-                            'InDelivery','Completed'            => 'badge-ok',
-                            'Canceled'                          => 'badge-bad',
-                            default                             => 'badge',
+                            'WaitPay', 'Prepair'                 => 'badge-wait',
+                            'ReadyForTake', 'ReadyForDelivery',
+                            'InDelivery', 'Completed'            => 'badge-ok',
+                            'Canceled'                           => 'badge-bad',
+                            default                              => 'badge',
                         };
-                        $statusLabel = [
-                            'WaitPay'          => 'Ожидает оплаты',
-                            'Prepair'          => 'Готовится',
-                            'ReadyForTake'     => 'Готов к выдаче',
-                            'ReadyForDelivery' => 'Готов к доставке',
-                            'InDelivery'       => 'В доставке',
-                            'Completed'        => 'Выполнен',
-                            'Canceled'         => 'Отменён',
-                        ][$order->status] ?? $order->status;
                     @endphp
-                    <a href="326"
+                    <a href="{{e(route('orders.show', $order->orderID))}}"
                        class="card card-hover p-4 flex items-center gap-4">
                         <div class="w-12 h-12 rounded-xl2 bg-brand-soft text-brand flex items-center justify-center font-extrabold">
-                            #327
+                            #{{e($order->orderID)}}
                         </div>
                         <div class="flex-1">
-                            <div class="font-semibold">Заказ от 328</div>
-                            <div class="text-sm text-ink-500">329 поз. · 330 ₽</div>
+                            <div class="font-semibold">Заказ от {{e($order->createdAt->format('d.m.Y H:i'))}}</div>
+                            <div class="text-sm text-ink-500">{{e($order->items->count())}} поз. · {{e(number_format($order->total, 2, '.', ' '))}} ₽</div>
                         </div>
-                        <span class="331">332</span>
+                        <span class="{{e($statusClass)}}">{{e($labels[$order->status] ?? $order->status)}}</span>
                     </a>
                 @endforeach
             </div>
-            <div class="mt-6"> $goods->links() </div>
+            <div class="mt-6">{{$orders->links()}}</div>
         @endif
     </div>
 </x-app-layout>

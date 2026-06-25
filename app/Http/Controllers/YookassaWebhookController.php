@@ -25,21 +25,42 @@ class YookassaWebhookController
         $orderId = $info->getMetadata()->offsetGet('orderID') ?? null;
         if (!$orderId) return response()->noContent();
 
-        DB::transaction(function () use ($info, $orderId, $notification) {
-            $payment = payment::where('orderID', $orderId)->firstOrFail();
-            $payment->status = $info->getStatus();
-            $payment->save();
+        $status = $info->getStatus();
 
+        DB::transaction(function () use ($info, $orderId, $notification, $status) {
+            $payment = payment::where('orderID', $orderId)->firstOrFail();
             $order = order::with('items')->findOrFail($orderId);
 
-            if ($notification instanceof NotificationCanceled) {
-                $order->status = 'Canceled';
-                $order->save();
+            if ($notification instanceof NotificationCanceled || $status === 'canceled') {
+                $payment->status = 'canceled';
+                $payment->save();
 
-                foreach ($order->items as $i) {
-                    good::where('goodID', $i->goodID)->increment('quantity', $i->amount);
+                if ($order->status !== 'Canceled') {
+                    $order->status = 'Canceled';
+                    $order->save();
+
+                    foreach ($order->items as $i) {
+                        good::where('goodID', $i->goodID)->increment('quantity', $i->amount);
+                    }
                 }
+
+                return;
             }
+
+            if ($status === 'succeeded') {
+                $payment->status = 'completed';
+                $payment->save();
+
+                if ($order->status === 'WaitPay') {
+                    $order->status = 'Prepair';
+                    $order->save();
+                }
+
+                return;
+            }
+
+            $payment->status = $status;
+            $payment->save();
         });
 
         return response()->noContent();

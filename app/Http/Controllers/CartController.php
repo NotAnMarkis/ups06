@@ -19,22 +19,29 @@ class CartController extends Controller
         $good = good::findOrFail($request->goodID);
         abort_unless($good->onSale && $good->quantity > 0, 404);
 
-        $row = cart::firstOrNew([
-            'userID' => auth()->id(),
-            'goodID' => $good->goodID,
-        ]);
-        $row->amount = min(($row->amount ?? 0) + $request->amount, $good->quantity);
-        $row->save();
+        $userID = auth()->id();
+        $existing = cart::where('userID', $userID)->where('goodID', $good->goodID)->first();
+        $amount = min((($existing->amount ?? 0) + $request->amount), $good->quantity);
+
+        if ($existing) {
+            cart::where('userID', $userID)->where('goodID', $good->goodID)->update(['amount' => $amount]);
+        } else {
+            cart::insert(['userID' => $userID, 'goodID' => $good->goodID, 'amount' => $amount]);
+        }
 
         return redirect()->route('cart.index')->with('ok', 'Добавлено в корзину');
     }
 
     public function update(Request $request, int $goodID) {
         $data = $request->validate(['amount' => ['required', 'integer', 'min:1']]);
-        $row = cart::where('userID', auth()->id())->where('goodID', $goodID)->firstOrFail();
         $good = good::findOrFail($goodID);
-        $row->amount = min($data['amount'], $good->quantity);
-        $row->save();
+
+        $exists = cart::where('userID', auth()->id())->where('goodID', $goodID)->exists();
+        abort_unless($exists, 404);
+
+        cart::where('userID', auth()->id())->where('goodID', $goodID)
+            ->update(['amount' => min($data['amount'], $good->quantity)]);
+
         return back();
     }
 

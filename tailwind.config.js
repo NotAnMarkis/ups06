@@ -3,6 +3,8 @@ import forms from '@tailwindcss/forms';
 
 /** @type {import('tailwindcss').Config} */
 export default {
+    darkMode: 'class',
+
     content: [
         './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
         './storage/framework/views/*.php',
@@ -14,12 +16,12 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Inter', ...defaultTheme.fontFamily.sans],
+                sans: ['Tahoma', 'Verdana', 'Geneva', ...defaultTheme.fontFamily.sans],
             },
             colors: {
                 brand: {
-                    DEFAULT: '#ff9828',
-                    hover: '#b56100',
+                    DEFAULT: '#FC8C12',
+                    hover: '#E67D08',
                     soft: '#FFF4E5',
                 },
                 ink: {
@@ -27,15 +29,16 @@ export default {
                     700: '#2D3338',
                     500: '#6B7177',
                     300: '#EEF1F3',
-                    50: '#F7F8FA',
+                    100: '#E1E4E8',
+                    50: '#ECEAE0',
                 },
             },
             boxShadow: {
-                card: '0 1px 2px rgba(15, 20, 25, .06), 0, 1px, 3px, rgba(15,20,25,.04)',
-                cardHover: '0, 4px, 16px, rgba(15,20,25,.10)'
+                card: '3px 3px 0 0 #0F1419',
+                cardHover: '6px 6px 0 0 #0F1419',
             },
             borderRadius: {
-                xl2: '14px',
+                xl2: '0px',
             },
         },
     },

@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name', 100);
             $table->foreignId('manufactureID')->nullable()->constrained('manufactures', 'manufactureID')->onDelete('set null')->onUpdate('cascade');
             $table->foreignId('categoryID')->nullable()->constrained('categories', 'categoryID')->onDelete('set null')->onUpdate('cascade');
-            $table->text('description');
+            $table->text('description')->nullable();
             $table->decimal('price', 10, 2);
             $table->integer('quantity');
             $table->boolean('onSale')->default(false);

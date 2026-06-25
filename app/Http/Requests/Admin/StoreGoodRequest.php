@@ -12,6 +12,7 @@ class StoreGoodRequest extends FormRequest
     public function rules(): array {
         return [
             'name' => ['required', 'string', 'max:100'],
+            'description' => ['nullable', 'string'],
             'manufactureID' => ['required', 'exists:manufactures,manufactureID'],
             'categoryID' => ['required', 'exists:categories,categoryID'],
             'price' => ['required', 'numeric', 'min:0'],

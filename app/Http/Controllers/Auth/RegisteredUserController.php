@@ -34,9 +34,11 @@ class RegisteredUserController extends Controller
             'surname' => ['required', 'string', 'max:55'],
             'patronymic' => ['nullable', 'string', 'max:55'],
             'email' => ['nullable', 'string', 'lowercase', 'email', 'max:100', 'unique:user,email'],
-            'phone' => ['nullable', 'string', 'digits:12'],
+            'phone' => ['nullable', 'string', 'regex:/^[+]7[0-9]{10}$/'],
             'login' => ['required', 'string', 'max:50', 'unique:user,login'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+        ], [
+            'phone.regex' => 'Телефон должен быть в формате +70000000000 (10 цифр после +7).',
         ]);
 
         $user = User::create([
@@ -52,6 +54,6 @@ class RegisteredUserController extends Controller
         event(new Registered($user));
         Auth::login($user);
 
-        return redirect(route('dashboard', absolute: false));
+        return redirect(route('catalog.index', absolute: false));
     }
 }

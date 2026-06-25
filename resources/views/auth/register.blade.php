@@ -1,7 +1,7 @@
 <x-guest-layout>
     <h1 class="text-xl font-extrabold mb-4">Регистрация</h1>
 
-    <form method="POST" action="347" class="space-y-4">
+    <form method="POST" action="{{e(route('register'))}}" class="space-y-4">
         @csrf
         <div class="grid grid-cols-2 gap-3">
             <div>
@@ -19,14 +19,17 @@
             <x-input-label for="patronymic" value="Отчество" />
             <x-text-input id="patronymic" name="patronymic" :value="old('patronymic')" />
         </div>
-        <div>
+        <div x-data="phoneField('{{e(old('phone'))}}')">
             <x-input-label for="phone" value="Телефон" />
-            <x-text-input id="phone" name="phone" type="tel" :value="old('phone')" required />
+            <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="12"
+                   placeholder="+70000000000" class="field-input"
+                   x-model="value" x-on:input="normalize()" x-on:focus="ensurePrefix()" x-on:blur="blurClean()">
+            <p class="mt-1 text-xs text-ink-500">Формат: +7 и 10 цифр</p>
             <x-input-error :messages="$errors->get('phone')" class="mt-1 text-sm text-red-600" />
         </div>
         <div>
             <x-input-label for="email" value="Email" />
-            <x-text-input id="email" name="email" type="email" :value="old('email')" required />
+            <x-text-input id="email" name="email" type="email" :value="old('email')"/>
             <x-input-error :messages="$errors->get('email')" class="mt-1 text-sm text-red-600" />
         </div>
         <div>
@@ -48,7 +51,7 @@
         <x-primary-button class="w-full">Создать аккаунт</x-primary-button>
         <div class="text-center text-sm text-ink-500">
             Уже зарегистрированы?
-            <a href="{{route('login')}}" class="text-brand font-semibold">Войти</a>
+            <a href="{{e(route('login'))}}" class="text-brand font-semibold">Войти</a>
         </div>
     </form>
 </x-guest-layout>

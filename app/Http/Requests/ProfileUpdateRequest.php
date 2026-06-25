@@ -17,15 +17,26 @@ class ProfileUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:255'],
+            'surname' => ['required', 'string', 'max:55'],
+            'name' => ['required', 'string', 'max:30'],
+            'patronymic' => ['nullable', 'string', 'max:55'],
             'email' => [
-                'required',
+                'nullable',
                 'string',
                 'lowercase',
                 'email',
-                'max:255',
-                Rule::unique(User::class)->ignore($this->user()->id),
+                'max:100',
+                Rule::unique('user', 'email')->ignore($this->user()->getKey(), 'userID'),
             ],
+            'phone' => ['nullable', 'string', 'regex:/^[+]7[0-9]{10}$/'],
+            'address' => ['nullable', 'string', 'max:150'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'phone.regex' => 'Телефон должен быть в формате +70000000000 (10 цифр после +7).',
         ];
     }
 }

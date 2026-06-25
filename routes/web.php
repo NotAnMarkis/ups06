@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GoodController;
 use App\Http\Controllers\Admin\ManufactureController;
 use App\Http\Controllers\CartController;
@@ -14,10 +15,6 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', fn() => redirect()->route('catalog.index'));
 Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog.index');
 Route::get('/catalog/{id}', [CatalogController::class, 'show'])->name('catalog.show');
-
-Route::get('/dashboard', function () {
-    return auth()->user()->role === 'admin' ? redirect()->route('admin.dashboard') : view('dashboard');
-})->middleware(['auth'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -34,12 +31,14 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+    Route::get('/orders/{order}/status', [OrderController::class, 'status'])->name('orders.status');
+    Route::post('/orders/{order}/check-payment', [OrderController::class, 'checkPayment'])->name('orders.check-payment');
 });
 
 Route::post('/webhooks/yookassa', [YookassaWebhookController::class, 'handle']);
 
 Route::prefix('admin')->middleware(['auth', 'admin'])->name('admin.')->group(function () {
-    Route::get('/', fn() => view('admin.dashboard'))->name('dashboard');
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('categories', CategoryController::class)->except(['show']);
     Route::resource('manufactures', ManufactureController::class)->except(['show']);
@@ -48,6 +47,7 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->name('admin.')->group(fun
     Route::get('/orders', [App\Http\Controllers\Admin\OrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/{order}', [App\Http\Controllers\Admin\OrderController::class, 'show'])->name('orders.show');
     Route::patch('/orders/{order}', [App\Http\Controllers\Admin\OrderController::class, 'update'])->name('orders.update');
+    Route::post('/orders/{order}/check-payment', [App\Http\Controllers\Admin\OrderController::class, 'checkPayment'])->name('orders.check-payment');
 });
 
 require __DIR__.'/auth.php';

@@ -1,7 +1,7 @@
 <x-admin-layout title="Категории">
     <div class="flex items-center justify-between mb-4">
-        <div class="text-ink-500">Всего: 355</div>
-        <a href="{{route('admin.categories.create')}}" class="btn-brand">+ Новая категория</a>
+        <div class="text-ink-500">Всего: {{e($categories->total())}}</div>
+        <a href="{{e(route('admin.categories.create'))}}" class="btn-brand">+ Новая категория</a>
     </div>
 
     <div class="card overflow-hidden">
@@ -12,11 +12,11 @@
             <tbody class="divide-y divide-ink-100">
             @foreach($categories as $cat)
                 <tr>
-                    <td class="px-4 py-3">{{$cat->categoryID}}</td>
-                    <td class="px-4 py-3 font-medium">{{$cat->name}}</td>
+                    <td class="px-4 py-3">{{e($cat->categoryID)}}</td>
+                    <td class="px-4 py-3 font-medium">{{e($cat->name)}}</td>
                     <td class="px-4 py-3 flex gap-2">
-                        <a href="{{route('admin.categories.edit', $cat)}}" class="btn-ghost px-3 py-1 text-sm">Изм.</a>
-                        <form method="POST" action="{{route('admin.categories.destroy', $cat)}}"
+                        <a href="{{e(route('admin.categories.edit', $cat))}}" class="btn-ghost px-3 py-1 text-sm">Изм.</a>
+                        <form method="POST" action="{{e(route('admin.categories.destroy', $cat))}}"
                               onsubmit="return confirm('Удалить?')">
                             @csrf @method('DELETE')
                             <button class="btn-danger px-3 py-1 text-sm">Удал.</button>
